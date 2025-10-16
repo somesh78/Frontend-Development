@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Security Demo</title>
+</head>
+<body>
+    <h1>Secure Form</h1>
+    <form autocomplete="off" action="#" method="post">
+        <label for="user">Username</label><br>
+        <input type="text" id="user" name="user" required><br>
+        <label for="pass">Password</label><br>
+        <input type="password" id="pass" name="pass" required><br>
+        <button type="submit">Submit</button>
+    </form>
+    <p>Note: Turning off autocomplete can reduce the risk of stored credentials being filled in on shared devices.</p>
+</body>
+</html>

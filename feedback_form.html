@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Feedback Form</title>
+</head>
+<body>
+    <h1>Feedback</h1>
+    <form method="post" action="#">
+        <label for="feedback">Your feedback</label><br>
+        <textarea id="feedback" name="feedback" rows="5" cols="50" required></textarea><br>
+        <label>Rating</label><br>
+        <input type="radio" id="good" name="rating" value="good" required>
+        <label for="good">Good</label><br>
+        <input type="radio" id="avg" name="rating" value="average" required>
+        <label for="avg">Average</label><br>
+        <input type="radio" id="poor" name="rating" value="poor" required>
+        <label for="poor">Poor</label><br>
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>
