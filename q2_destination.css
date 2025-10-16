@@ -1,0 +1,21 @@
+/* ===== q2_destination.css - beginner-friendly styles ===== */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; color: #222; }
+.container { max-width: 900px; margin: 0 auto; padding: 16px; }
+
+/* Simple header that stays at top (sticky) */
+header { position: sticky; top: 0; background: #004e92; color: #fff; padding: 12px 0; }
+header nav a { color: #fff; text-decoration: none; margin-left: 12px; }
+
+/* Section styles: use full width backgrounds and simple spacing */
+.section-1 { padding: 48px 16px; background: linear-gradient(120deg, #0072ff, #00c6ff); color: #fff; }
+.section-2 { padding: 48px 16px; background-image: url('https://picsum.photos/seed/city/1200/800'); background-size: cover; background-attachment: fixed; color: #fff; }
+.section-3 { padding: 40px 16px; background: radial-gradient(circle, #ffd89b, #19547b); color: #222; }
+
+/* Footer */
+.site-footer { text-align: center; padding: 12px 0; background: #f1f1f1; margin-top: 16px; }
+
+/* Responsive: reduce padding on small screens */
+@media (max-width: 700px) {
+	.section-1, .section-2, .section-3 { padding: 20px 12px; background-attachment: scroll; }
+}

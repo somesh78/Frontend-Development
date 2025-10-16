@@ -1,0 +1,20 @@
+/* q10_complete.css - minimal complete page styles */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #eef2f5; color: #333; }
+/* simple sticky header */
+.site-header { position: sticky; top: 0; background: #0d6efd; color: #fff; padding: 12px; text-align: center; }
+/* hero section */
+.hero { height: 50vh; background-size: cover; display: flex; align-items: center; justify-content: center; }
+.hero-text { color: #fff; font-size: 1.5rem; text-shadow: 0 2px 6px rgba(0,0,0,0.4); }
+/* about two-column */
+.about { display: flex; gap: 16px; padding: 24px; max-width: 1000px; margin: 0 auto; }
+.about .col { flex: 1; }
+/* services grid */
+.services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 24px; max-width: 1000px; margin: 0 auto; }
+.service { background: #fff; padding: 16px; border: 1px solid #e6e9ee; border-radius: 6px; }
+/* contact form basics */
+.contact form { max-width: 400px; margin: 24px; padding: 16px; }
+.contact input, .contact textarea { width: 100%; padding: 8px; margin-bottom: 8px; }
+.site-footer { text-align: center; padding: 12px; background: #f1f3f6; }
+
+@media (max-width: 800px) { .about { flex-direction: column; } .services { grid-template-columns: 1fr; } }

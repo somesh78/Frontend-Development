@@ -1,0 +1,16 @@
+/* ===== q3_team.css - minimal and beginner-friendly ===== */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; }
+.container { max-width: 900px; margin: 0 auto; padding: 16px; }
+
+/* Use flexbox to arrange cards in a row */
+.team { display: flex; gap: 12px; }
+.card { flex: 1; background: #fff; padding: 12px; border: 1px solid #e0e0e0; border-radius: 8px; }
+.card h2 { margin: 0 0 6px; }
+.card h3 { margin: 0 0 10px; color: #555; }
+
+/* Highlight the team lead with a different background and border */
+.card.lead { background: #fff8e6; border: 2px solid #ffbf47; }
+
+/* Stack cards on small screens */
+@media (max-width: 600px) { .team { flex-direction: column; } }

@@ -1,0 +1,12 @@
+/* q6_gallery.css - simplified for beginners */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #f8fafc; }
+.container { max-width: 1000px; margin: 0 auto; padding: 16px; }
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.item { position: relative; overflow: hidden; border-radius: 8px; }
+.item img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform 0.25s ease; }
+.item figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px; color: #fff; background: rgba(0,0,0,0.45); opacity: 0; transition: opacity 0.2s ease; }
+.item:hover img { transform: scale(1.05); }
+.item:hover figcaption { opacity: 1; }
+@media (max-width: 900px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .gallery { grid-template-columns: 1fr; } }

@@ -1,0 +1,14 @@
+/* q4_article.css - minimal beginner-friendly */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Georgia, 'Times New Roman', serif; background: #fffaf8; color: #222; }
+.container { max-width: 800px; margin: 0 auto; padding: 16px; }
+header h1 { margin: 0; font-size: 1.8rem; }
+.meta { color: #666; margin-bottom: 12px; }
+.content p { margin: 1rem 0; line-height: 1.6; }
+
+/* Make first letter larger and first line bold */
+.content p::first-letter { font-size: 2rem; float: left; margin-right: 8px; font-weight: 700; }
+.content p::first-line { font-weight: 700; }
+
+mark { background: #ffef99; padding: 0 3px; }
+blockquote { border-left: 4px solid #ccc; background: #f7f7f9; padding: 10px 12px; margin: 1rem 0; }

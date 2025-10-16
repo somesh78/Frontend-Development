@@ -1,0 +1,9 @@
+/* q9_magazine.css - simple magazine columns */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Times New Roman', Times, serif; background: #f2f3f5; }
+.container { max-width: 1000px; margin: 0 auto; padding: 16px; background: #fff; }
+.span-all { column-span: all; text-align: center; font-size: 1.5rem; margin-bottom: 12px; }
+.columns { column-count: 3; column-gap: 20px; text-align: justify; }
+.float-img { float: left; margin: 0 12px 12px 0; width: 40%; }
+@media (max-width: 900px) { .columns { column-count: 2; } .float-img { width: 45%; } }
+@media (max-width: 600px) { .columns { column-count: 1; } .float-img { width: 100%; float: none; margin-bottom: 12px; } }

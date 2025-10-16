@@ -1,0 +1,9 @@
+/* q7_contact.css - basic form styles */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #eef3f8; }
+.container { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+.contact-form { background: #fff; padding: 20px; border-radius: 8px; width: 100%; max-width: 600px; }
+.contact-form label { display: block; margin-top: 12px; font-weight: 600; }
+.contact-form input, .contact-form textarea { width: 100%; padding: 8px; border: 1px solid #ccd6e0; border-radius: 6px; margin-top: 6px; }
+.contact-form input:focus, .contact-form textarea:focus { border-color: #0d6efd; outline: none; }
+.contact-form button { margin-top: 12px; padding: 10px 12px; background: #0d6efd; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
