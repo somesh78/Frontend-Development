@@ -1,0 +1,21 @@
+*{box-sizing:border-box;margin:0;padding:0;font-family:Segoe UI, Roboto, Arial, sans-serif}
+body{min-height:100vh;display:flex;flex-direction:column}
+.site-header{display:flex;justify-content:space-between;align-items:center;padding:1rem 2rem;background:#0b6;color:#fff}
+.site-header .nav a{color:inherit;margin-left:1rem;text-decoration:none}
+.main{display:flex;gap:2rem;flex:1;padding:2rem;align-items:center;justify-content:center}
+.about{flex:1}
+.about h1{margin-bottom:.5rem}
+.photo{flex:1;display:flex;align-items:center;justify-content:center}
+.photo img{max-width:100%;height:auto;border-radius:8px}
+.footer{text-align:center;padding:1rem;background:#f4f4f4}
+
+/* Responsive: stack vertically below 700px */
+@media (max-width:700px){
+  .main{flex-direction:column;align-items:center;text-align:center}
+  .site-header{flex-direction:row}
+}
+
+/* Center header items vertically and horizontally when stacked */
+@media (max-width:480px){
+  .site-header{justify-content:center;gap:1rem}
+}
