@@ -1,0 +1,28 @@
+/* navbar.css
+   Horizontal nav with five links, padding, borders and smooth hover transitions.
+   Active link highlighted. Responsive: stacks vertically below 700px.
+*/
+
+*{box-sizing:border-box}
+body{font-family:Segoe UI,Roboto,Arial;margin:0;background:#f6f7fb}
+.nav-wrap{background:#fff;border-bottom:1px solid #e7ecff}
+.nav{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0.6rem 1rem}
+.brand{font-weight:700;color:#0b66ff;text-decoration:none}
+.links{list-style:none;margin:0;padding:0;display:flex;gap:0.5rem}
+.links li{display:block}
+.links a{display:block;padding:0.6rem 0.9rem;border-radius:8px;text-decoration:none;color:#223;transition:all 0.3s ease;border:1px solid transparent}
+
+/* Hover effect */
+.links a:hover{background:#eef4ff;border-color:#dbe8ff;transform:translateY(-2px)}
+
+/* Active link highlight */
+.links a.active{background:#0b66ff;color:#fff;border-color:#0b66ff;box-shadow:0 6px 18px rgba(11,102,255,0.12)}
+
+/* Responsive: stack links under 700px */
+@media (max-width:700px){
+  .nav{flex-direction:column;align-items:stretch}
+  .links{flex-direction:column;gap:0.25rem;margin-top:0.5rem}
+  .links a{padding:0.85rem}
+}
+
+.site-footer{padding:1.2rem;text-align:center;color:#556;background:#fff;border-top:1px solid #eef2ff;margin-top:2rem}

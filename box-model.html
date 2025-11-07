@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Box Model Exploration</title>
+  <link rel="stylesheet" href="box-model.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Box Model Exploration</h1>
+      <p>Visual representation of content, padding, border, and margin layers. Compare default vs border-box.</p>
+    </header>
+
+    <section class="center">
+      <div class="box-visual default">
+        <div class="content">Content area<br><small>default box-sizing</small></div>
+      </div>
+
+      <div class="box-visual border-box">
+        <div class="content">Content area<br><small>box-sizing: border-box</small></div>
+      </div>
+    </section>
+
+    <ul class="legend">
+      <li><span class="layer content">Content</span> — the content area</li>
+      <li><span class="layer padding">Padding</span> — space inside the border</li>
+      <li><span class="layer border">Border</span> — surrounds padding</li>
+      <li><span class="layer margin">Margin</span> — space outside the border</li>
+    </ul>
+
+    <p style="text-align:center;margin-top:1rem"><a href="index.html">Back to index</a></p>
+  </main>
+</body>
+</html>

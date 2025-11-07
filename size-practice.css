@@ -1,0 +1,31 @@
+/* size-practice.css
+   Demonstrates various sizing units and min/max/overflow. Uses Flexbox centering. */
+
+:root{--bg:#fafbff;--card:#ffffff;--accent:#ef6c00}
+*{box-sizing:border-box}
+body{font-family:Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);margin:0;padding:2rem;color:#122}
+header{max-width:980px;margin:0 auto 1rem}
+main.center{display:flex;flex-direction:column;align-items:center;gap:1.2rem}
+.container{display:flex;gap:1rem;align-items:center;justify-content:center;flex-wrap:wrap}
+.box{background:var(--card);padding:1rem;border-radius:8px;box-shadow:0 6px 18px rgba(15,15,40,0.06);text-align:center}
+
+/* fixed sizes using px */
+.box.px{width:240px;height:120px;background:linear-gradient(180deg,#fff,#f6f8ff)}
+
+/* percentage with min/max */
+.box.pct{width:40%;min-width:160px;max-width:320px;padding:1.4rem;background:#fff8f0}
+
+/* viewport height */
+.box.vh{width:180px;height:20vh;min-height:80px;background:#f0fff4}
+
+/* overflow demo */
+.overflow-demo{width:90%;max-width:760px}
+.overflow-box{height:80px;overflow:auto;padding:10px;border:2px dashed #e0e7ff;background:#fff}
+
+/* Center entire page vertically when tall enough */
+@media(min-height:700px){
+  body{display:flex;align-items:center;justify-content:center}
+  main.center{transform:translateY(-3vh)}
+}
+
+footer{margin-top:1rem;color:#556}

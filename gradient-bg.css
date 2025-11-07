@@ -1,0 +1,33 @@
+/* gradient-bg.css
+   Two main sections: linear background (with background-attachment: fixed)
+   and radial background. Fixed header and footer for complete layout. */
+
+:root{--dark:#07103a;--muted:#dbe4ff}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Segoe UI, Roboto, system-ui;background:#fff}
+.wrap{max-width:980px;margin:0 auto;padding:2rem}
+
+/* Fixed header and footer */
+.site-header{position:fixed;top:0;left:0;right:0;background:rgba(255,255,255,0.85);backdrop-filter:blur(4px);border-bottom:1px solid rgba(10,10,30,0.04);z-index:10}
+.site-header h1{margin:0;padding:0.75rem 0;font-size:1.1rem}
+.site-footer{position:fixed;left:0;right:0;bottom:0;background:#07103a;color:#fff;padding:0.8rem;text-align:center}
+
+main{padding-top:82px;padding-bottom:52px}
+
+.hero{min-height:60vh;display:flex;align-items:center}
+.hero h2{color:#fff;font-size:2rem;margin:0 0 0.5rem;text-shadow:0 4px 18px rgba(4,10,20,0.5)}
+.hero p{color:#fff;max-width:60ch}
+
+/* Linear gradient with fixed attachment for parallax-like effect */
+.hero.linear{background:linear-gradient(135deg,#0b66ff 0%,#7b61ff 60%);background-attachment:fixed;background-size:cover}
+
+/* Radial gradient section */
+.hero.radial{background:radial-gradient(circle at 10% 20%,#fff38b 0%, #ffb3a7 30%, #f0efff 100%);color:#111}
+
+/* Make sure text remains readable */
+.hero.linear .wrap,.hero.radial .wrap{padding:4rem}
+
+@media (max-width:700px){
+  .wrap{padding:1rem}
+  .hero{min-height:40vh}
+}

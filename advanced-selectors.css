@@ -1,0 +1,49 @@
+/* advanced-selectors.css
+
+Selectors demo:
+- Attribute selectors: [type="text"] selects inputs with type="text".
+- Starts-with attribute selector: [href^="https"] selects links whose href starts with 'https'.
+- Pseudo-classes: :hover, :focus, :nth-child(n)
+- Pseudo-elements: ::before, ::after
+- Combinators:
+  >  (child), + (adjacent sibling), ~ (general sibling), (space) descendant
+*/
+
+*{box-sizing:border-box}
+body{font-family:Segoe UI,Roboto,Arial;margin:0;padding:2rem;background:#fbfbff;color:#0b1220}
+main{max-width:900px;margin:0 auto}
+
+/* Attribute selector: style only text inputs */
+input[type="text"]{border:2px solid #d0d6ff;padding:8px;border-radius:6px}
+
+/* Change style for links that start with https */
+a[href^="https"]{color:#0b66ff;font-weight:600}
+
+/* Pseudo-classes */
+input:focus{outline:3px solid rgba(11,102,255,0.18);outline-offset:4px}
+li:hover{background:#fff6e6}
+
+/* nth-child selector */
+.items li:nth-child(odd){background:#ffffff;border-left:4px solid #f0f4ff;padding:8px}
+.items li:nth-child(even){background:#f7fbff;padding:8px}
+
+/* Pseudo-elements to add decorative bullets */
+.items li::before{content:"•";margin-right:8px;color:#0b66ff}
+
+/* Combinators examples */
+/* direct child - styles only h2 that are direct children of section */
+section > h2{margin-top:0;color:#24345a}
+
+/* adjacent sibling - style .note only when it immediately follows .items */
+.items + .note{font-style:italic;color:#445}
+
+/* general sibling - style paragraph that comes after headings */
+h2 ~ p{color:#556}
+
+/* descendant selector - all links inside body */
+body a{color:#0b66ff}
+
+/* small responsive tweak */
+@media (max-width:640px){
+  body{padding:1rem}
+}

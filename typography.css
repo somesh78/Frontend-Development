@@ -1,0 +1,22 @@
+/* typography.css
+   Demonstrates font families, sizes, weights, line-height, letter-spacing,
+   and styling for mark/strong/em. Uses ::first-letter and ::first-line. */
+
+:root{--bg:#fff;--muted:#5b6470}
+*{box-sizing:border-box}
+body{font-family:Georgia, 'Times New Roman', serif;background:#fbfbff;margin:0;padding:2rem;color:#111}
+main{max-width:740px;margin:0 auto}
+.article h1{font-family:Segoe UI, Arial, sans-serif;font-weight:700;font-size:2rem;margin:0 0 0.6rem}
+.lead{font-size:1.05rem;color:var(--muted);line-height:1.6}
+.article p{font-size:1rem;line-height:1.6;letter-spacing:0.01em;color:#122}
+
+/* style mark, strong, em */
+mark{background:#fff3b0;color:#6a4a00;padding:0.05rem 0.2rem;border-radius:3px}
+strong{color:#0b66ff}
+em{color:#c94a8c}
+
+/* first-letter and first-line */
+.first-line-example::first-letter{font-size:2.2rem;float:left;line-height:1;margin-right:0.15rem;color:#0b66ff;font-weight:700}
+.first-line-example::first-line{font-weight:600;color:#24345a}
+
+@media (max-width:640px){body{padding:1rem}}

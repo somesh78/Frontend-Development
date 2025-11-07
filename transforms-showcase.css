@@ -1,0 +1,22 @@
+/* transforms-showcase.css
+   Four boxes demonstrating rotate(), scale(), translate(), skew().
+   Hover activates transformation with smooth transition. */
+
+*{box-sizing:border-box}
+body{font-family:Segoe UI,Roboto,Arial;margin:0;padding:2rem;background:#fbfbff;color:#072}
+main{max-width:980px;margin:0 auto}
+.row{display:flex;gap:1rem;align-items:center;justify-content:center}
+.card{display:flex;flex-direction:column;align-items:center;gap:0.6rem}
+.box{width:140px;height:140px;background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(12,18,50,0.06);transition:all 0.4s ease}
+figcaption{font-size:0.95rem;color:#445}
+
+/* Hover transformations */
+.card.rotate:hover .box{transform:rotate(20deg)}
+.card.scale:hover .box{transform:scale(1.12)}
+.card.translate:hover .box{transform:translate(16px,-8px)}
+.card.skew:hover .box{transform:skew(12deg,6deg)}
+
+/* labels and responsive */
+@media (max-width:720px){
+  .row{flex-wrap:wrap}
+}
