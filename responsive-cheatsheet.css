@@ -1,0 +1,16 @@
+/* responsive-cheatsheet.css
+   Grid of topics summarizing responsive CSS concepts. Converts to stacked rows under 700px.
+*/
+
+*{box-sizing:border-box}
+body{font-family:Segoe UI,Arial,sans-serif;margin:0;padding:2rem;background:#fff;color:#0b1220}
+main{max-width:1100px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.card{background:#fbfcff;padding:1rem;border-radius:10px;box-shadow:0 8px 24px rgba(8,16,40,0.04);transition:transform 180ms ease}
+.card:hover{transform:translateY(-6px)}
+
+/* On small screens convert to stacked rows with heading as key */
+@media (max-width:700px){
+  .grid{grid-template-columns:1fr}
+  .card h3{display:block;font-weight:700;margin-bottom:0.4rem}
+}

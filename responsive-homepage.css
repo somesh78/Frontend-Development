@@ -1,0 +1,22 @@
+/* responsive-homepage.css
+   Header with logo left and nav right, three feature boxes horizontally.
+   Feature boxes stack under 750px and scale slightly on hover.
+*/
+
+*{box-sizing:border-box}
+body{font-family:Segoe UI,Arial,sans-serif;margin:0;padding:0;background:#fbfcff;color:#0b1220}
+.inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:1rem}
+.site-header{background:#fff;border-bottom:1px solid #eef2ff}
+.logo{font-weight:700;color:#0b66ff}
+.nav a{margin-left:1rem;color:#223;text-decoration:none}
+
+.features{display:flex;gap:1rem;max-width:1100px;margin:2rem auto;padding:0 1rem}
+.feature{flex:1;background:#fff;padding:1rem;border-radius:10px;box-shadow:0 10px 30px rgba(8,16,40,0.05);transition:transform 220ms ease}
+.feature:hover{transform:scale(1.04)}
+
+.site-footer{text-align:center;padding:1rem;color:#556}
+
+@media (max-width:750px){
+  .features{flex-direction:column}
+  .nav{display:none} /* simple responsive behavior; nav could become hamburger (not requested) */
+}

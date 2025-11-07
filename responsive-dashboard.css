@@ -1,0 +1,24 @@
+/* responsive-dashboard.css
+   Small dashboard layout using CSS Grid. Sidebar moves to top below 750px.
+   Cards have hover scale and a load animation.
+*/
+
+*{box-sizing:border-box}
+body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#f6f8ff;color:#0b1220}
+.dashboard{display:grid;grid-template-areas:"header header" "sidebar content" "footer footer";grid-template-columns:240px 1fr;grid-template-rows:auto 1fr auto;min-height:100vh}
+.header{grid-area:header;padding:1rem;background:#fff;border-bottom:1px solid #eef2ff}
+.sidebar{grid-area:sidebar;padding:1rem;background:#fff;border-right:1px solid #eef2ff}
+.content{grid-area:content;padding:1rem}
+.footer{grid-area:footer;padding:1rem;background:#fff;border-top:1px solid #eef2ff;text-align:center}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem}
+.card{background:#fff;padding:1rem;border-radius:8px;box-shadow:0 8px 28px rgba(8,16,40,0.06);transition:transform 200ms ease;animation:pop 500ms ease both}
+.card:hover{transform:scale(1.04)}
+
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(0.98)}to{opacity:1;transform:none}}
+
+/* Responsive: move sidebar to top and stack content below */
+@media (max-width:750px){
+  .dashboard{grid-template-areas:"header" "sidebar" "content" "footer";grid-template-columns:1fr}
+  .sidebar{border-right:none;border-bottom:1px solid #eef2ff}
+}

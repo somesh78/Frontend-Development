@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Responsive Design Principles</title>
+  <link rel="stylesheet" href="responsive-principles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Responsive Design Principles</h1>
+      <p>Fluid Layouts · Flexible Media · Breakpoints</p>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <h3>Fluid Layouts</h3>
+        <p>Use percentages and flexible grids to allow layout to resize.</p>
+        <pre><code>.container{width:100%}</code></pre>
+      </article>
+
+      <article class="card">
+        <h3>Flexible Media</h3>
+        <p>Images and media should scale: <code>max-width:100%</code>.</p>
+        <pre><code>img{max-width:100%}</code></pre>
+      </article>
+
+      <article class="card">
+        <h3>Breakpoints</h3>
+        <p>Use media queries to adjust layout at key widths.</p>
+        <pre><code>@media (max-width:600px){/* mobile styles */}</code></pre>
+      </article>
+    </section>
+
+    <p style="text-align:center;margin-top:1rem"><a href="index.html">Back to index</a></p>
+  </main>
+</body>
+</html>

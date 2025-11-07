@@ -1,0 +1,28 @@
+/* image-filter-gallery.css
+   Grid-based responsive gallery using auto-fit/minmax and different filters.
+   Hover removes filter with smooth transition. Stack to single column under 600px.
+*/
+
+:root{--gap:1rem}
+*{box-sizing:border-box}
+body{font-family:Segoe UI,Arial,sans-serif;margin:0;padding:2rem;background:#fbfcff;color:#0b1220}
+main{max-width:1100px;margin:0 auto}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--gap);align-items:start}
+.gallery figure{margin:0;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 8px 24px rgba(8,16,40,0.04)}
+.gallery img{display:block;width:100%;height:auto;transition:filter 320ms ease,transform 320ms ease}
+.gallery figcaption{padding:0.6rem 0.8rem;text-align:center;font-size:0.95rem}
+
+/* Different filters using nth-child to vary each image */
+.gallery figure:nth-child(1) img{filter:blur(2px) brightness(0.95)}
+.gallery figure:nth-child(2) img{filter:grayscale(100%)}
+.gallery figure:nth-child(3) img{filter:sepia(80%)}
+.gallery figure:nth-child(4) img{filter:brightness(60%)}
+.gallery figure:nth-child(5) img{filter:contrast(160%)}
+.gallery figure:nth-child(6) img{filter:hue-rotate(90deg)}
+
+/* On hover remove filter */
+.gallery figure:hover img{filter:none;transform:scale(1.03)}
+
+@media (max-width:600px){
+  .gallery{grid-template-columns:1fr}
+}

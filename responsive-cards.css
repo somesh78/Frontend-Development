@@ -1,0 +1,19 @@
+/* responsive-cards.css
+   Four cards displayed using Flexbox; responsive breakpoints:
+   Desktop: 4 columns | Tablet (<=900px): 2 columns | Mobile (<=600px): 1 column
+*/
+
+*{box-sizing:border-box}
+body{font-family:Segoe UI,Arial,sans-serif;margin:0;padding:2rem;background:#fff}
+.cards{display:flex;gap:1rem;flex-wrap:wrap}
+.card{flex:1 1 calc(25% - 1rem);background:#fbfdff;padding:1.2rem;border-radius:8px;box-shadow:0 8px 20px rgba(8,16,40,0.04);text-align:center;transition:background 180ms ease,transform 180ms ease}
+.card:hover{background:#fff6e6;transform:translateY(-6px)}
+
+/* Tablet */
+@media (max-width:900px){
+  .card{flex:1 1 calc(50% - 1rem)}
+}
+/* Mobile */
+@media (max-width:600px){
+  .card{flex:1 1 100%}
+}

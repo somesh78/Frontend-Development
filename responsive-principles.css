@@ -1,0 +1,14 @@
+/* responsive-principles.css
+   Grid of three principle boxes. Hover applies gradient and text color change.
+   Stacks to single column under 600px.
+*/
+
+*{box-sizing:border-box}
+body{font-family:Segoe UI,Arial,sans-serif;margin:0;padding:2rem;background:#fbfcff;color:#0b1220}
+main{max-width:1000px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.card{background:#fff;padding:1rem;border-radius:10px;box-shadow:0 8px 24px rgba(8,16,40,0.04);transition:background 240ms ease,color 240ms ease}
+.card:hover{background:linear-gradient(90deg,#0b66ff,#7b61ff);color:#fff}
+.card pre{background:#f7f8ff;padding:0.6rem;border-radius:6px;margin-top:0.6rem;overflow:auto}
+
+@media (max-width:600px){.grid{grid-template-columns:1fr}}
