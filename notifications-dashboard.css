@@ -1,0 +1,6 @@
+/* notifications-dashboard.css
+   Styles are minimal; Bootstrap alerts and card/bg-light provide structure.
+*/
+
+body{font-family:Segoe UI,Arial,sans-serif;background:#fff}
+.card{max-width:900px;margin:0 auto}

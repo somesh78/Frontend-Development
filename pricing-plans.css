@@ -1,0 +1,7 @@
+/* pricing-plans.css
+   Pricing cards with featured plan highlighted and hover shadow (shadow-lg).
+*/
+
+.plan{transition:transform 200ms ease,box-shadow 200ms ease}
+.plan:hover{transform:translateY(-8px);box-shadow:0 28px 60px rgba(0,0,0,0.12)}
+.featured{background:#0b66ff}

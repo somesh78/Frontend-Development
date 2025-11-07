@@ -1,0 +1,11 @@
+/* company-landing.css
+   Small custom styles to complement Bootstrap utilities.
+*/
+
+.hero{background:linear-gradient(180deg,#f8fafc,#fff)}
+.hero .display-5{letter-spacing: -0.02em}
+
+/* Make hero image slightly larger on large screens */
+@media(min-width:992px){
+  .hero img{max-width:480px}
+}

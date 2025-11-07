@@ -1,0 +1,8 @@
+/* travel-showcase.css
+   Styles for the carousel page; uses Bootstrap components and utilities.
+*/
+
+body{font-family:Segoe UI,Arial,sans-serif}
+.carousel-caption{background:rgba(0,0,0,0.35);border-radius:6px;padding:0.6rem}
+.progress{background:#eef6f0}
+.progress-bar{font-weight:700}

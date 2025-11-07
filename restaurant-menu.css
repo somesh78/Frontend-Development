@@ -1,0 +1,6 @@
+/* restaurant-menu.css
+   Small styles for the menu page; Bootstrap handles most layout.
+*/
+
+body{font-family:Segoe UI,Arial,sans-serif}
+.table td, .table th{vertical-align:middle}

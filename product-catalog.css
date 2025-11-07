@@ -1,0 +1,7 @@
+/* product-catalog.css
+   Use Bootstrap grid (.row .col-md-3) to create responsive product catalog.
+   .shadow-sm is applied for hover effect and a small CSS transition.
+*/
+
+.product{transition:transform 180ms ease,box-shadow 180ms ease}
+.product:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,0.08)}

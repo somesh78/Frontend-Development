@@ -1,0 +1,7 @@
+/* task-tracker.css
+   Styles for task tracker; Bootstrap list-group and badges provide UI.
+*/
+
+body{font-family:Segoe UI,Arial,sans-serif}
+.container{max-width:820px}
+.badge{font-weight:700}

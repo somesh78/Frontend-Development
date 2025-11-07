@@ -1,0 +1,6 @@
+/* personal-portfolio.css
+   Uses Bootstrap utilities for spacing, background and text. Small custom tweaks.
+*/
+
+body{font-family:Segoe UI,Arial,sans-serif}
+img.rounded-circle{width:160px;height:160px;object-fit:cover}
