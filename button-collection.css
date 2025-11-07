@@ -1,0 +1,21 @@
+/* button-collection.css
+   Multiple button styles with padding, border-radius, shadows, :focus and :disabled demos.
+*/
+
+*{box-sizing:border-box}
+body{font-family:Segoe UI,Arial,sans-serif;margin:0;padding:2rem;background:#fbfcff}
+main{max-width:800px;margin:0 auto}
+.btns{display:flex;gap:0.8rem;align-items:center}
+.btn{padding:0.6rem 1rem;border-radius:10px;border:1px solid transparent;background:#fff;cursor:pointer;transition:all 200ms ease;box-shadow:0 8px 20px rgba(12,18,40,0.06)}
+
+.btn:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(12,18,40,0.10)}
+.btn:active{transform:translateY(-1px) scale(0.995)}
+.btn:focus{outline:3px solid rgba(11,102,255,0.15);outline-offset:4px}
+
+.btn.primary{background:#0b66ff;color:#fff;border-color:#0b66ff}
+.btn.secondary{background:#f0f4ff;border-color:#dbe8ff}
+.btn.outline{background:transparent;border:1px solid #ccd9ff}
+
+.btn:disabled{opacity:0.5;cursor:not-allowed;transform:none;box-shadow:none}
+
+@media(max-width:520px){.btns{flex-direction:column;align-items:stretch}}

@@ -1,0 +1,41 @@
+/* selectors-practice.css
+   Demonstrates selector types and combinators with comments.
+
+   Element selector: styles all <p>
+   Class selector: styles elements with .lead
+   ID selector: styles #heading
+   Attribute selector: a[href^="https"] selects links starting with https
+   Combinators:
+     >  child selector (div > p)
+     +  adjacent sibling (p + p)
+     ~  general sibling (p ~ p)
+     descendant (footer p)
+*/
+
+*{box-sizing:border-box}
+body{font-family:Segoe UI,Arial,sans-serif;margin:0;padding:2rem;background:#fff}
+main{max-width:900px;margin:0 auto}
+
+/* Element selector - all paragraphs */
+p{color:#1a2b45;line-height:1.6}
+
+/* Class selector */
+.lead{font-size:1.05rem;color:#445}
+
+/* ID selector */
+#heading{color:#0b66ff;margin-bottom:0.25rem}
+
+/* Attribute selector - secure links */
+a[href^="https"]{font-weight:700;color:#0b66ff}
+
+/* Child combinator: direct p children of .box */
+.box > p{background:#f7fbff;padding:8px;border-radius:6px}
+
+/* Adjacent sibling: style a paragraph immediately after another */
+p + p{border-left:4px solid #eef2ff;padding-left:0.8rem}
+
+/* General sibling: style paragraphs that come after previous p */
+p ~ p{color:#334}
+
+/* Descendant selector: footer paragraphs */
+footer p{font-size:0.9rem;color:#667}

@@ -1,0 +1,23 @@
+/* image-showcase.css
+   Grid of six images; hover scales image and shows semi-transparent overlay.
+   Rounded corners and box-shadow for modern look; responsive stack under 700px.
+*/
+
+*{box-sizing:border-box}
+body{font-family:Segoe UI,Arial,sans-serif;margin:0;padding:2rem;background:#fbfcff;color:#0b1220}
+main{max-width:1100px;margin:0 auto}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+figure{position:relative;margin:0;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(8,16,40,0.06)}
+figure img{display:block;width:100%;height:auto;transition:transform 260ms ease}
+figcaption{padding:0.6rem 0.8rem;text-align:center;background:#fff}
+
+/* overlay */
+figure::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,0.25);opacity:0;transition:opacity 260ms ease}
+
+figure:hover img{transform:scale(1.08)}
+figure:hover::before{opacity:1}
+
+figure img{border-radius:0}
+
+@media (max-width:900px){.gallery{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:700px){.gallery{grid-template-columns:1fr}}

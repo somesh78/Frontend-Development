@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Box-Sizing Comparison</title>
+  <link rel="stylesheet" href="box-sizing-compare.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Box-Sizing: default vs border-box</h1>
+      <p>Two boxes side-by-side with equal width and padding to demonstrate how box-sizing changes total size.</p>
+    </header>
+
+    <section class="compare">
+      <div class="box default">
+        <p class="label">Default</p>
+        <p>width: 300px; padding: 24px; border: 6px solid</p>
+      </div>
+
+      <div class="box border-box">
+        <p class="label">border-box</p>
+        <p>box-sizing: border-box; same width & padding</p>
+      </div>
+    </section>
+
+    <p class="note">Note: The default box will appear wider because padding and border are added to the specified width.</p>
+
+    <p style="text-align:center;margin-top:1rem"><a href="index.html">Back to index</a></p>
+  </main>
+</body>
+</html>

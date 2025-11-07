@@ -1,0 +1,23 @@
+/* css-animations.css
+   Demonstrates @keyframes usage with delay, iteration counts and directions
+*/
+
+*{box-sizing:border-box}
+body{font-family:Segoe UI,Arial,sans-serif;margin:0;padding:2rem;background:#fff;color:#0a1730}
+main{max-width:980px;margin:0 auto}
+.stage{display:flex;gap:1.2rem;align-items:center;justify-content:center;padding:2rem}
+.anim{width:140px;height:140px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+
+/* Moving box */
+.anim.move{background:#e7f0ff;animation:slideX 2.2s ease-in-out infinite alternate}
+@keyframes slideX{from{transform:translateX(-10px)}to{transform:translateX(10px)}}
+
+/* Bouncing ball */
+.anim.bounce{width:80px;height:80px;background:#ffd8a8;border-radius:50%;animation:jump 1s cubic-bezier(.28,.84,.42,1) infinite;animation-delay:0.2s}
+@keyframes jump{0%{transform:translateY(0);}50%{transform:translateY(-48px);}100%{transform:translateY(0);}}
+
+/* Color changing text */
+.anim.color{background:linear-gradient(90deg,#fff,#f6fff0);font-weight:700;animation:colorShift 4s ease-in-out infinite;animation-direction:alternate;animation-delay:0.6s}
+@keyframes colorShift{0%{color:#0b66ff}50%{color:#e04a6e}100%{color:#0b66ff}}
+
+@media(max-width:780px){.stage{flex-direction:column}}

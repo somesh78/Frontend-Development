@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pseudo-Classes Demonstration</title>
+  <link rel="stylesheet" href="pseudo-classes.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Pseudo-Classes Demo</h1>
+      <p>Examples of :hover, :focus, :active and :nth-child() applied to links, buttons and list items.</p>
+    </header>
+
+    <section class="examples">
+      <div class="example">
+        <h2>Links</h2>
+        <p><a href="#">Normal link</a> <a href="#" class="fancy">Fancy link</a></p>
+        <p class="explain">:hover changes background; :active changes transform; :focus shows outline.</p>
+      </div>
+
+      <div class="example">
+        <h2>Buttons</h2>
+        <div class="btn-row">
+          <button class="btn">Default</button>
+          <button class="btn primary">Primary</button>
+          <button class="btn" disabled>Disabled</button>
+        </div>
+        <p class="explain">Buttons demonstrate :hover, :active and :focus states; disabled uses :disabled.</p>
+      </div>
+
+      <div class="example">
+        <h2>List items</h2>
+        <ul class="demo-list">
+          <li>Item one</li>
+          <li>Item two</li>
+          <li>Item three</li>
+          <li>Item four</li>
+        </ul>
+        <p class="explain">:nth-child(odd/even) styles alternating rows, :hover highlights a single item.</p>
+      </div>
+    </section>
+
+    <p style="text-align:center;margin-top:1rem"><a href="index.html">Back to index</a></p>
+  </main>
+</body>
+</html>

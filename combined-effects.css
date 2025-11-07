@@ -1,0 +1,18 @@
+/* combined-effects.css
+   Combines pseudo-classes, transitions and transforms on buttons and cards.
+*/
+
+*{box-sizing:border-box}
+body{font-family:Segoe UI,Arial,sans-serif;margin:0;padding:2rem;background:#fbfcff}
+main{max-width:980px;margin:0 auto}
+.examples{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.cbtn{padding:0.6rem 1rem;border-radius:8px;border:0;background:#0b66ff;color:#fff;cursor:pointer;transition:all 220ms ease;box-shadow:0 10px 30px rgba(11,102,255,0.08)}
+.cbtn:hover{transform:scale(1.06);background:#0956d1;box-shadow:0 20px 60px rgba(11,102,255,0.14)}
+.cbtn:active{transform:scale(0.99)}
+.cbtn.outline{background:#fff;color:#0b66ff;border:2px solid #dbe8ff}
+
+.example-card{width:200px;height:120px;background:#fff;padding:1rem;border-radius:10px;box-shadow:0 8px 22px rgba(8,16,40,0.06);transition:transform 240ms ease,box-shadow 240ms ease}
+.example-card:hover{transform:translateY(-10px) rotate(-1deg);box-shadow:0 26px 80px rgba(8,16,40,0.12)}
+.example-card.small{width:140px;height:90px}
+
+@media(max-width:720px){.examples{justify-content:center}}

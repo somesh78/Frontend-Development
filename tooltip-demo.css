@@ -1,0 +1,23 @@
+/* tooltip-demo.css
+   Pure CSS tooltips using absolute positioning and opacity transitions.
+   Tooltips fade in (0.3s) and positioned above the trigger element.
+*/
+
+*{box-sizing:border-box}
+body{font-family:Segoe UI,Arial,sans-serif;margin:0;padding:2rem;background:#fbfcff;color:#0b1220}
+main{max-width:900px;margin:0 auto}
+.center{display:flex;align-items:center;justify-content:center}
+.tooltip-row{display:flex;gap:1.2rem;align-items:center}
+.tip{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:0.6rem 0.9rem;background:#fff;border-radius:8px;cursor:pointer;border:1px solid #eef2ff}
+.trigger{font-size:1.05rem}
+
+.tooltip{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);background:rgba(20,24,40,0.95);color:#fff;padding:8px 10px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 0.3s ease-in-out,transform 0.3s ease-in-out;transform-origin:center bottom}
+
+/* small arrow */
+.tooltip::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:rgba(20,24,40,0.95)}
+
+/* show tooltip on hover and focus for accessibility */
+.tip:hover .tooltip,.tip:focus .tooltip{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(-4px)}
+
+/* Responsive: stack tooltips vertically on narrow screens */
+@media (max-width:520px){.tooltip-row{flex-direction:column}}
