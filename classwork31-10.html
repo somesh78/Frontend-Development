@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Classwork 31-10 — Pseudo-classes & Tooltips</title>
+	<style>
+		:root{--accent:#0a6;--muted:#f4f7f6;--blue:#0366d6}
+		body{font-family:Arial,Helvetica,sans-serif;margin:0;padding:28px;background:#fff}
+		h1{font-size:20px;margin:0 0 18px 0}
+		.wrap{max-width:900px;margin:0 auto}
+		.grid{display:grid;grid-template-columns:1fr;gap:18px}
+		.example-row{display:flex;gap:16px;align-items:center;border:1px solid #eee;padding:12px;border-radius:6px}
+		.controls{min-width:220px}
+		.explain{flex:1;color:#333;font-size:14px}
+
+		a.example-link{color:var(--blue);text-decoration:none;padding:6px 8px;border-radius:4px;display:inline-block}
+		a.example-link:hover{background:var(--blue);color:#fff}
+		a.example-link:focus{outline:3px solid rgba(3,102,214,0.18);background:#e8f1ff}
+		a.example-link:active{background:#024a9a;color:#fff;transform:translateY(1px)}
+
+		button.btn{background:var(--accent);color:#fff;border:none;padding:8px 12px;border-radius:4px;cursor:pointer}
+		button.btn:hover{background:#087}
+		button.btn:focus{outline:3px solid rgba(10,128,102,0.18)}
+		button.btn:active{transform:translateY(1px)}
+
+		ul.demo-list{list-style:disc;margin:0;padding-left:20px}
+		ul.demo-list li{padding:6px;border-radius:4px}
+		ul.demo-list li:nth-child(odd){background:#fafafa}
+		ul.demo-list li:nth-child(3n){background:#eef7f1}
+		ul.demo-list li:hover{background:#f0f8ff}
+		ul.demo-list li:focus{outline:2px dashed rgba(3,102,214,0.25)}
+
+		.tooltip-area{display:flex;gap:16px;align-items:center;justify-content:center;padding:24px;border-radius:6px}
+		.tooltip{position:relative;display:inline-block}
+		.tooltip .tip{position:absolute;left:50%;transform:translateX(-50%) translateY(6px);bottom:100%;white-space:nowrap;background:#222;color:#fff;padding:6px 8px;border-radius:4px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .3s ease-in-out,transform .3s ease-in-out}
+		.tooltip:hover .tip,.tooltip:focus-within .tip{opacity:1;transform:translateX(-50%) translateY(-6px);pointer-events:auto}
+
+		@media (max-width:640px){.example-row{flex-direction:column;align-items:flex-start}.controls{min-width:100%}}
+
+	/* Gallery styles for Task 3 */
+	.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+	.gallery figure{position:relative;overflow:hidden;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.08);margin:0}
+	.gallery img{width:100%;height:180px;object-fit:cover;display:block;transition:transform .3s ease}
+	.gallery figure::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,0.25);opacity:0;transition:opacity .3s ease}
+	.gallery figure:hover img{transform:scale(1.1)}
+	.gallery figure:hover::after{opacity:1}
+	.gallery figcaption{position:absolute;left:0;right:0;bottom:8px;color:#fff;text-align:center;font-size:14px;text-shadow:0 1px 3px rgba(0,0,0,0.6)}
+
+	@media (max-width:700px){.gallery{grid-template-columns:1fr}}
+
+	/* Selectors demo styles for Task 4 */
+	/* Element selector: targets all <p> elements inside .selector-area */
+	.selector-area p{color:#333}
+
+	/* Class selector: .highlight */
+	.highlight{background:#fff6db;padding:8px;border-radius:4px}
+
+	/* ID selector: #main-title */
+	#main-title{color:var(--blue);font-weight:700}
+
+	/* Attribute selector: selects links with target="_blank" */
+	a[target="_blank"]{color:#d63384;text-decoration:underline}
+
+	/* Child combinator: select direct li children of .list */
+	.list > li{color:var(--accent)}
+
+	/* Adjacent sibling: h2 + p selects a p immediately after an h2 */
+	h2 + p{margin-top:6px;color:#444}
+
+	/* General sibling: h2 ~ p selects p siblings after an h2 */
+	h2 ~ p{color:#666}
+
+	/* Descendant selector: .selector-area p (defined above) demonstrates selecting descendants */
+
+		/* Task 5: Buttons (very basic) */
+		.btn-row{display:flex;gap:8px;align-items:center;margin:12px 0}
+		.btn-primary{background:#0366d6;color:#fff;padding:8px 12px;border-radius:6px;border:none}
+		.btn-secondary{background:#6c757d;color:#fff;padding:8px 12px;border-radius:6px;border:none}
+		.btn-outline{background:transparent;color:#0366d6;padding:8px 12px;border-radius:6px;border:2px solid #0366d6}
+		.btn-disabled{background:#ccc;color:#777;padding:8px 12px;border-radius:6px;border:none;opacity:.7}
+		.btn-primary:hover,.btn-secondary:hover,.btn-outline:hover{filter:brightness(.95)}
+
+		/* Task 6: Animations (very basic) */
+		.anim-row{display:flex;gap:12px;justify-content:center;align-items:center;margin:12px 0}
+		.anim-box{width:50px;height:30px;background:#0366d6;border-radius:6px;animation:slide 1s ease-in-out infinite alternate}
+		@keyframes slide{from{transform:translateX(0)}to{transform:translateX(12px)}}
+		.ball{width:30px;height:30px;background:#0a6;border-radius:50%;animation:bounce .8s ease-in-out infinite}
+		@keyframes bounce{0%{transform:translateY(0)}50%{transform:translateY(-12px)}100%{transform:translateY(0)}}
+		.square{width:30px;height:30px;background:#ffc107;animation:spin 1.2s linear infinite}
+		@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+	</style>
+</head>
+<body>
+	<div class="wrap">
+		<h1>Pseudo-class examples and simple tooltips</h1>
+
+		<div class="grid">
+			<div class="example-row">
+				<div class="controls">
+					<a href="#" class="example-link">Link: hover / focus / active</a>
+				</div>
+				<div class="explain">Hover the link to change its background color. Use Tab to focus (shows an outline/background). Click (active) to briefly change color and position.</div>
+			</div>
+
+			<div class="example-row">
+				<div class="controls">
+					<button class="btn">Button: hover / focus / active</button>
+				</div>
+				<div class="explain">The button changes color on hover, shows a focus outline when tabbed to, and moves slightly when active (pressed).</div>
+			</div>
+
+			<div class="example-row">
+				<div class="controls">
+					<ul class="demo-list">
+						<li tabindex="0">Item 1 (odd)</li>
+						<li tabindex="0">Item 2</li>
+						<li tabindex="0">Item 3 (nth-child(3n) highlighted)</li>
+						<li tabindex="0">Item 4</li>
+						<li tabindex="0">Item 5 (odd)</li>
+					</ul>
+				</div>
+				<div class="explain">List items use <code>:nth-child()</code> to style odd rows and every 3rd item. Hover changes the row background. Items are focusable (keyboard) to demonstrate <code>:focus</code>.</div>
+			</div>
+
+			<div class="example-row">
+				<div class="controls tooltip-area">
+					<div class="tooltip">
+						<button class="btn">Hover me</button>
+						<div class="tip">Tooltip: I fade in (0.3s) and are positioned with absolute.</div>
+					</div>
+					<div class="tooltip">
+						<span tabindex="0" style="display:inline-block;padding:8px;border-radius:4px;background:#eee">Focus me</span>
+						<div class="tip">Keyboard accessible tooltip (use Tab)</div>
+					</div>
+				</div>
+				<div class="explain">Tooltips are positioned absolutely and shown on hover or keyboard focus (using <code>:focus-within</code>). They transition opacity and translate for a smooth fade/move.</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="wrap">
+		<h2>Task 3 — Image gallery (Grid)</h2>
+		<section class="gallery">
+			<figure>
+				<img src="https://via.placeholder.com/600x400?text=1" alt="img1">
+				<figcaption>Caption 1</figcaption>
+			</figure>
+			<figure>
+				<img src="https://via.placeholder.com/600x400?text=2" alt="img2">
+				<figcaption>Caption 2</figcaption>
+			</figure>
+			<figure>
+				<img src="https://via.placeholder.com/600x400?text=3" alt="img3">
+				<figcaption>Caption 3</figcaption>
+			</figure>
+			<figure>
+				<img src="https://via.placeholder.com/600x400?text=4" alt="img4">
+				<figcaption>Caption 4</figcaption>
+			</figure>
+			<figure>
+				<img src="https://via.placeholder.com/600x400?text=5" alt="img5">
+				<figcaption>Caption 5</figcaption>
+			</figure>
+			<figure>
+				<img src="https://via.placeholder.com/600x400?text=6" alt="img6">
+				<figcaption>Caption 6</figcaption>
+			</figure>
+		</section>
+	</div>
+
+	<div class="wrap selector-area">
+		<h2 id="main-title">Task 4 — Selectors demo</h2>
+		<p class="highlight">This paragraph uses a class selector (.highlight).</p>
+		<p>A normal paragraph to show element selector.</p>
+		<p><a href="#" target="_blank">Link with attribute selector (target="_blank")</a></p>
+		<h2>Combinators</h2>
+		<p>Following a heading (adjacent sibling selector example):</p>
+		<h2>Heading</h2>
+		<p>This paragraph comes immediately after an H2 (h2 + p).</p>
+		<p>This paragraph is a general sibling (h2 ~ p) and a descendant of .selector-area.</p>
+		<ul class="list">
+			<li>First (direct child of ul)</li>
+			<li>Second</li>
+			<li>Third</li>
+		</ul>
+	</div>
+
+	<div class="wrap">
+		<h2>Task 5 — Buttons</h2>
+		<div class="btn-row">
+			<button class="btn-primary">Primary</button>
+			<button class="btn-secondary">Secondary</button>
+			<button class="btn-outline">Outline</button>
+			<button class="btn-disabled" disabled>Disabled</button>
+		</div>
+	</div>
+
+	<div class="wrap">
+		<h2>Task 6 — Animations</h2>
+		<div class="anim-row">
+			<div class="anim-box" aria-hidden="true"></div>
+			<div class="ball" aria-hidden="true"></div>
+			<div class="square" aria-hidden="true"></div>
+		</div>
+	</div>
+
+	<footer style="text-align:center;padding:18px;color:#666">Footer — end of demo</footer>
+</body>
+</html>
