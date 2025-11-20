@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grocery Bill Calculator</title>
+  <link rel="stylesheet" href="grocery-bill-calculator.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Grocery Bill Calculator</h1>
+    <p>Enter the price and quantity to calculate your total bill. Get 10% discount on orders above ₹1000!</p>
+    
+    <form id="billForm">
+      <div class="form-group">
+        <label for="price">Price per item (₹):</label>
+        <input type="number" id="price" step="0.01" min="0" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="quantity">Quantity:</label>
+        <input type="number" id="quantity" min="1" required>
+      </div>
+      
+      <button type="submit">Calculate Bill</button>
+    </form>
+    
+    <div id="result" class="result hidden">
+      <h2>Bill Summary</h2>
+      <div class="bill-details">
+        <p><strong>Subtotal:</strong> ₹<span id="subtotal">0</span></p>
+        <p id="discountLine" class="hidden discount-applied"><strong>Discount (10%):</strong> -₹<span id="discount">0</span></p>
+        <p class="total"><strong>Final Amount:</strong> ₹<span id="finalAmount">0</span></p>
+      </div>
+    </div>
+  </main>
+  
+  <script src="grocery-bill-calculator.js"></script>
+</body>
+</html>
