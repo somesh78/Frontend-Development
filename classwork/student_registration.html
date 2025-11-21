@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        
+        h1 {
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+        }
+        
+        .error {
+            color: red;
+            font-size: 12px;
+            display: none;
+        }
+        
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+        
+        .success-message {
+            color: green;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .students-list {
+            margin-top: 30px;
+            border-top: 1px solid #ccc;
+            padding-top: 20px;
+        }
+        
+        .student-card {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .student-card p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Student Registration</h1>
+    
+    <div class="success-message" id="successMessage">
+        Student registered successfully!
+    </div>
+    
+    <form id="registrationForm">
+            <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" placeholder="Enter your full name">
+                <div class="error" id="nameError">Name must be at least 3 characters</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" placeholder="Enter your email">
+                <div class="error" id="emailError">Please enter a valid email</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="contact">Contact Number *</label>
+                <input type="tel" id="contact" placeholder="Enter 10-digit mobile number">
+                <div class="error" id="contactError">Contact must be 10 digits starting with 6-9</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="age">Age *</label>
+                <input type="number" id="age" placeholder="Enter your age">
+                <div class="error" id="ageError">Age must be between 15 and 100</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="gender">Gender *</label>
+                <select id="gender">
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+                <div class="error" id="genderError">Please select a gender</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="course">Course *</label>
+                <input type="text" id="course" placeholder="Enter course name">
+                <div class="error" id="courseError">Course name is required</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password *</label>
+                <input type="password" id="password" placeholder="Enter password">
+                <div class="error" id="passwordError">Password must be at least 6 characters with 1 letter and 1 number</div>
+            </div>
+            
+        <button type="submit">Register Student</button>
+    </form>
+    
+    <div class="students-list" id="studentsList" style="display: none;">
+        <h2>Registered Students</h2>
+        <div id="studentsContainer"></div>
+    </div>
+</body>    <script>
+        class Student {
+            constructor(name, email, contact, age, gender, course, password) {
+                this.name = name;
+                this.email = email;
+                this.contact = contact;
+                this.age = age;
+                this.gender = gender;
+                this.course = course;
+                this.password = password;
+                this.registrationDate = new Date().toLocaleDateString();
+            }
+        }
+        
+        let students = [];
+        
+        const namePattern = /^[a-zA-Z\s]{3,}$/;
+        const emailPattern = /^[^\s]+@[^\s]+\.[a-z]{2,}$/i;
+        const contactPattern = /^\d{10}$/;
+        const passwordPattern = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*?&]{6,}$/;
+        
+        document.getElementById("registrationForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const contact = document.getElementById("contact").value.trim();
+            const age = document.getElementById("age").value;
+            const gender = document.getElementById("gender").value;
+            const course = document.getElementById("course").value.trim();
+            const password = document.getElementById("password").value;
+            
+            document.querySelectorAll(".error").forEach(error => error.style.display = "none");
+            
+            let isValid = true;
+            
+            if (!namePattern.test(name)) {
+                document.getElementById("nameError").style.display = "block";
+                isValid = false;
+            }
+            
+            if (!emailPattern.test(email)) {
+                document.getElementById("emailError").style.display = "block";
+                isValid = false;
+            }
+            
+            if (!contactPattern.test(contact)) {
+                document.getElementById("contactError").style.display = "block";
+                isValid = false;
+            }
+            
+            if (!age || age < 15 || age > 100) {
+                document.getElementById("ageError").style.display = "block";
+                isValid = false;
+            }
+            
+            if (!gender) {
+                document.getElementById("genderError").style.display = "block";
+                isValid = false;
+            }
+            
+            if (!course || course.length < 2) {
+                document.getElementById("courseError").style.display = "block";
+                isValid = false;
+            }
+            
+            if (!passwordPattern.test(password)) {
+                document.getElementById("passwordError").style.display = "block";
+                isValid = false;
+            }
+            
+            if (isValid) {
+                const newStudent = new Student(name, email, contact, age, gender, course, password);
+                students.push(newStudent);
+                
+                const successMsg = document.getElementById("successMessage");
+                successMsg.style.display = "block";
+                setTimeout(() => {
+                    successMsg.style.display = "none";
+                }, 3000);
+                
+                document.getElementById("registrationForm").reset();
+                
+                displayStudents();
+                
+                console.log("New Student Registered:", newStudent);
+                console.log("Total Students:", students.length);
+            }
+        });
+        
+        function displayStudents() {
+            const container = document.getElementById("studentsContainer");
+            const listSection = document.getElementById("studentsList");
+            
+            if (students.length > 0) {
+                listSection.style.display = "block";
+                container.innerHTML = "";
+                
+                students.forEach((student, index) => {
+                    const card = document.createElement("div");
+                    card.className = "student-card";
+                    card.innerHTML = `
+                        <p><strong>Student ${index + 1}</strong></p>
+                        <p><strong>Name:</strong> ${student.name}</p>
+                        <p><strong>Email:</strong> ${student.email}</p>
+                        <p><strong>Contact:</strong> ${student.contact}</p>
+                        <p><strong>Age:</strong> ${student.age} | <strong>Gender:</strong> ${student.gender}</p>
+                        <p><strong>Course:</strong> ${student.course}</p>
+                        <p><strong>Registered:</strong> ${student.registrationDate}</p>
+                    `;
+                    container.appendChild(card);
+                });
+            }
+        }
+    </script>
+</body>
+</html>
