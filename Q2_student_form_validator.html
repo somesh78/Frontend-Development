@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form Validator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        input.valid {
+            border-color: green;
+        }
+
+        input.invalid {
+            border-color: red;
+        }
+
+        .error-message {
+            color: red;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .success-message {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h2>Student Registration Form</h2>
+    
+    <form id="studentForm">
+        <div class="form-group">
+            <label for="name">Name *</label>
+            <input type="text" id="name" placeholder="Enter your name">
+            <div class="error-message" id="nameError">Name must contain only alphabets</div>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="text" id="email" placeholder="Enter your email">
+            <div class="error-message" id="emailError">Enter a valid email (example@domain.com)</div>
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Phone *</label>
+            <input type="text" id="phone" placeholder="Enter 10-digit phone number">
+            <div class="error-message" id="phoneError">Phone must be exactly 10 digits</div>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password *</label>
+            <input type="password" id="password" placeholder="Enter password">
+            <div class="error-message" id="passwordError">Password must contain 1 uppercase, 1 number, and 1 special character</div>
+        </div>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <div class="success-message" id="successMessage">
+        ✓ Registration Successful!
+    </div>
+
+    <script>
+        "use strict";
+
+        // Regular expressions for validation
+        const nameRegex = /^[a-zA-Z\s]+$/; // Only alphabets and spaces
+        const emailRegex = /^[^\s]+@[^\s]+\.[a-z]{2,}$/i; // Valid email format
+        const phoneRegex = /^\d{10}$/; // Exactly 10 digits
+        const passwordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#])[A-Za-z\d@$!%*?&#]{8,}$/; // 1 uppercase, 1 number, 1 special char
+
+        // Get form elements
+        const form = document.getElementById('studentForm');
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const phoneInput = document.getElementById('phone');
+        const passwordInput = document.getElementById('password');
+
+        // Validation function
+        function validateField(input, regex, errorElement) {
+            const value = input.value.trim();
+            const isValid = regex.test(value);
+
+            if (value === '' || !isValid) {
+                input.classList.remove('valid');
+                input.classList.add('invalid');
+                errorElement.classList.add('show');
+                return false;
+            } else {
+                input.classList.remove('invalid');
+                input.classList.add('valid');
+                errorElement.classList.remove('show');
+                return true;
+            }
+        }
+
+        // Real-time validation on input
+        nameInput.addEventListener('input', () => {
+            validateField(nameInput, nameRegex, document.getElementById('nameError'));
+        });
+
+        emailInput.addEventListener('input', () => {
+            validateField(emailInput, emailRegex, document.getElementById('emailError'));
+        });
+
+        phoneInput.addEventListener('input', () => {
+            validateField(phoneInput, phoneRegex, document.getElementById('phoneError'));
+        });
+
+        passwordInput.addEventListener('input', () => {
+            validateField(passwordInput, passwordRegex, document.getElementById('passwordError'));
+        });
+
+        // Form submission
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Validate all fields
+            const isNameValid = validateField(nameInput, nameRegex, document.getElementById('nameError'));
+            const isEmailValid = validateField(emailInput, emailRegex, document.getElementById('emailError'));
+            const isPhoneValid = validateField(phoneInput, phoneRegex, document.getElementById('phoneError'));
+            const isPasswordValid = validateField(passwordInput, passwordRegex, document.getElementById('passwordError'));
+
+            // If all valid, show success
+            if (isNameValid && isEmailValid && isPhoneValid && isPasswordValid) {
+                const successMessage = document.getElementById('successMessage');
+                successMessage.style.display = 'block';
+                
+                // Log student data
+                console.log('Student Registered:', {
+                    name: nameInput.value,
+                    email: emailInput.value,
+                    phone: phoneInput.value,
+                    password: '***hidden***'
+                });
+
+                // Reset form after 2 seconds
+                setTimeout(() => {
+                    form.reset();
+                    successMessage.style.display = 'none';
+                    document.querySelectorAll('input').forEach(input => {
+                        input.classList.remove('valid', 'invalid');
+                    });
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+</html>

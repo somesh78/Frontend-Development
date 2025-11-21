@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+</head>
+<body>
+    <form id="regForm">
+        <input id="name" placeholder="Name"><br>
+        <input id="email" placeholder="Email"><br>
+        <input id="age" type="number" placeholder="Age"><br>
+        <input id="contact" placeholder="Contact Number"><br>
+        <input id="password" type="password" placeholder="Password"><br>
+        <button type="submit">Register</button>
+    </form>
+    <script>
+        class Student {
+            constructor(name, email, age, contact, password) {
+                this.name = name;
+                this.email = email;
+                this.age = age;
+                this.contact = contact;
+                this.password = password;
+            }
+        }
+        
+        let students = [];
+        
+        document.getElementById("regForm").onsubmit = function(e) {
+            e.preventDefault();
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let age = document.getElementById("age").value;
+            let contact = document.getElementById("contact").value;
+            let password = document.getElementById("password").value;
+            
+            let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+            if (!emailPattern.test(email)) {
+                alert("Invalid Email!");
+                return;
+            }
+            
+            let contactPattern = /^[6-9]\d{9}$/;
+            if (!contactPattern.test(contact)) {
+                alert("Invalid Contact Number! Must be 10 digits starting with 6-9");
+                return;
+            }
+            
+            let passwordPattern = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*?&]{6,}$/;
+            if (!passwordPattern.test(password)) {
+                alert("Invalid Password! Must be at least 6 characters with at least 1 letter and 1 number");
+                return;
+            }
+            
+            let newStudent = new Student(name, email, age, contact, password);
+            students.push(newStudent);
+            console.log("Registered Students:");
+            for (let s of students) {
+                console.log(`${s.name} - ${s.email} - ${s.age} - ${s.contact}`);
+            }
+        };
+    </script>
+</body>
+</html>

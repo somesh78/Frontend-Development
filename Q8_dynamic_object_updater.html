@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Object Updater</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        .section {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            margin-top: 0;
+            color: #555;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        #userDetails {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #2196F3;
+        }
+
+        #userDetails p {
+            margin: 10px 0;
+            font-size: 16px;
+        }
+
+        #userDetails strong {
+            color: #1976D2;
+        }
+
+        .timestamp {
+            font-size: 12px;
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <h2>Dynamic Object Updater</h2>
+
+    <div class="section">
+        <h3>Edit User Information</h3>
+        <form id="updateForm">
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="age">Age:</label>
+                <input type="number" id="age" min="1" max="120" required>
+            </div>
+
+            <button type="submit">Update User</button>
+        </form>
+    </div>
+
+    <div class="section" id="userDetails">
+        <h3>Current User Details</h3>
+        <p><strong>Name:</strong> <span id="displayName"></span></p>
+        <p><strong>Email:</strong> <span id="displayEmail"></span></p>
+        <p><strong>Age:</strong> <span id="displayAge"></span></p>
+        <p class="timestamp">Last updated: <span id="lastUpdated"></span></p>
+    </div>
+
+    <script>
+        "use strict";
+
+        // Initial user object
+        let user = {
+            name: "John",
+            email: "john@mail.com",
+            age: 21
+        };
+
+        // Get form elements
+        const form = document.getElementById('updateForm');
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const ageInput = document.getElementById('age');
+
+        // Function to display user details
+        function displayUserDetails() {
+            document.getElementById('displayName').textContent = user.name;
+            document.getElementById('displayEmail').textContent = user.email;
+            document.getElementById('displayAge').textContent = user.age;
+            document.getElementById('lastUpdated').textContent = new Date().toLocaleString();
+
+            // Log to console
+            console.log('Current User Object:', user);
+        }
+
+        // Function to populate form with current user data
+        function populateForm() {
+            nameInput.value = user.name;
+            emailInput.value = user.email;
+            ageInput.value = user.age;
+        }
+
+        // Initialize display
+        populateForm();
+        displayUserDetails();
+
+        // Handle form submission
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Update user object with form values
+            user.name = nameInput.value.trim();
+            user.email = emailInput.value.trim();
+            user.age = parseInt(ageInput.value);
+
+            // Display updated details
+            displayUserDetails();
+
+            // Show update animation
+            const detailsSection = document.getElementById('userDetails');
+            detailsSection.style.transition = 'background 0.3s';
+            detailsSection.style.background = '#c8e6c9';
+            
+            setTimeout(() => {
+                detailsSection.style.background = '#e3f2fd';
+            }, 300);
+
+            console.log('User object updated successfully!');
+        });
+
+        // Real-time preview (optional enhancement)
+        nameInput.addEventListener('input', () => {
+            document.getElementById('displayName').textContent = nameInput.value || user.name;
+        });
+
+        emailInput.addEventListener('input', () => {
+            document.getElementById('displayEmail').textContent = emailInput.value || user.email;
+        });
+
+        ageInput.addEventListener('input', () => {
+            document.getElementById('displayAge').textContent = ageInput.value || user.age;
+        });
+    </script>
+</body>
+</html>

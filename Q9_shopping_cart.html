@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        .section {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            margin-top: 0;
+            color: #555;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .btn-danger {
+            background-color: #f44336;
+        }
+
+        .btn-danger:hover {
+            background-color: #da190b;
+        }
+
+        .btn-primary {
+            background-color: #2196F3;
+        }
+
+        .btn-primary:hover {
+            background-color: #0b7dda;
+        }
+
+        #cartItems {
+            margin-top: 20px;
+        }
+
+        .cart-item {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid #4CAF50;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-actions button {
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+
+        .total-section {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #2196F3;
+        }
+
+        .total-section p {
+            margin: 10px 0;
+            font-size: 18px;
+        }
+
+        .total-section .final-total {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1976D2;
+        }
+
+        .coupon-section {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .coupon-section input {
+            flex: 1;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .success {
+            color: green;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h2>🛒 Shopping Cart System</h2>
+
+    <div class="section">
+        <h3>Add Item to Cart</h3>
+        <form id="addItemForm">
+            <div class="form-group">
+                <label for="itemName">Item Name:</label>
+                <input type="text" id="itemName" placeholder="e.g., Laptop" required>
+            </div>
+
+            <div class="form-group">
+                <label for="itemPrice">Price (₹):</label>
+                <input type="number" id="itemPrice" min="1" placeholder="e.g., 1000" required>
+            </div>
+
+            <div class="form-group">
+                <label for="itemQuantity">Quantity:</label>
+                <input type="number" id="itemQuantity" min="1" value="1" required>
+            </div>
+
+            <button type="submit">Add to Cart</button>
+        </form>
+    </div>
+
+    <div class="section">
+        <h3>Cart Items</h3>
+        <div id="cartItems">
+            <p style="color: #999;">Your cart is empty</p>
+        </div>
+    </div>
+
+    <div class="section total-section">
+        <h3>Cart Summary</h3>
+        <p>Subtotal: ₹<span id="subtotal">0</span></p>
+        <p>Discount: -₹<span id="discount">0</span></p>
+        <p class="final-total">Total: ₹<span id="total">0</span></p>
+
+        <div class="coupon-section">
+            <input type="text" id="couponCode" placeholder="Enter coupon code (e.g., SAVE20, DISC10)">
+            <button class="btn-primary" onclick="applyCoupon()">Apply Coupon</button>
+            <button class="btn-danger" onclick="clearCart()">Clear Cart</button>
+        </div>
+        <div id="couponMessage"></div>
+    </div>
+
+    <script>
+        "use strict";
+
+        // Cart class
+        class Cart {
+            constructor() {
+                this.items = [];
+                this.appliedCoupon = null;
+            }
+
+            // Add item to cart
+            addItem(name, price, quantity) {
+                const existingItem = this.items.find(item => item.name === name);
+                
+                if (existingItem) {
+                    existingItem.quantity += quantity;
+                } else {
+                    this.items.push({ name, price, quantity });
+                }
+                
+                this.updateDisplay();
+            }
+
+            // Remove item from cart
+            removeItem(name) {
+                this.items = this.items.filter(item => item.name !== name);
+                this.updateDisplay();
+            }
+
+            // Calculate total before discount
+            getSubtotal() {
+                return this.items.reduce((total, item) => {
+                    return total + (item.price * item.quantity);
+                }, 0);
+            }
+
+            // Apply coupon and get final total
+            getTotal() {
+                const subtotal = this.getSubtotal();
+                
+                if (!this.appliedCoupon) {
+                    return { subtotal, discount: 0, total: subtotal };
+                }
+
+                const discountPercent = this.appliedCoupon.value;
+                const discount = (subtotal * discountPercent) / 100;
+                const total = subtotal - discount;
+
+                return { subtotal, discount, total };
+            }
+
+            // Validate and apply coupon using RegExp
+            applyCoupon(code) {
+                // Coupon format: SAVE20 or DISC10
+                const couponRegex = /^(SAVE|DISC)(\d{1,2})$/;
+                const match = code.match(couponRegex);
+
+                if (!match) {
+                    return { valid: false, message: "Invalid coupon format. Use SAVE20 or DISC10 format." };
+                }
+
+                const discountValue = parseInt(match[2]);
+
+                if (discountValue > 50) {
+                    return { valid: false, message: "Discount cannot exceed 50%." };
+                }
+
+                this.appliedCoupon = { code, value: discountValue };
+                this.updateDisplay();
+
+                return { valid: true, message: `Coupon applied! ${discountValue}% discount.` };
+            }
+
+            // Clear cart
+            clear() {
+                this.items = [];
+                this.appliedCoupon = null;
+                this.updateDisplay();
+            }
+
+            // Update display
+            updateDisplay() {
+                this.displayItems();
+                this.displayTotal();
+            }
+
+            // Display cart items
+            displayItems() {
+                const container = document.getElementById('cartItems');
+                
+                if (this.items.length === 0) {
+                    container.innerHTML = '<p style="color: #999;">Your cart is empty</p>';
+                    return;
+                }
+
+                container.innerHTML = this.items.map(item => `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <strong>${item.name}</strong><br>
+                            ₹${item.price} × ${item.quantity} = ₹${item.price * item.quantity}
+                        </div>
+                        <div class="cart-item-actions">
+                            <button class="btn-danger" onclick="cart.removeItem('${item.name}')">Remove</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Display total
+            displayTotal() {
+                const { subtotal, discount, total } = this.getTotal();
+                
+                document.getElementById('subtotal').textContent = subtotal.toFixed(2);
+                document.getElementById('discount').textContent = discount.toFixed(2);
+                document.getElementById('total').textContent = total.toFixed(2);
+            }
+        }
+
+        // Create cart instance
+        const cart = new Cart();
+
+        // Handle add item form
+        document.getElementById('addItemForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('itemName').value.trim();
+            const price = parseFloat(document.getElementById('itemPrice').value);
+            const quantity = parseInt(document.getElementById('itemQuantity').value);
+
+            cart.addItem(name, price, quantity);
+
+            // Reset form
+            e.target.reset();
+            document.getElementById('itemQuantity').value = 1;
+        });
+
+        // Apply coupon
+        function applyCoupon() {
+            const code = document.getElementById('couponCode').value.trim().toUpperCase();
+            const messageDiv = document.getElementById('couponMessage');
+
+            if (!code) {
+                messageDiv.innerHTML = '<p class="error">Please enter a coupon code</p>';
+                return;
+            }
+
+            if (cart.items.length === 0) {
+                messageDiv.innerHTML = '<p class="error">Cart is empty. Add items first!</p>';
+                return;
+            }
+
+            const result = cart.applyCoupon(code);
+
+            if (result.valid) {
+                messageDiv.innerHTML = `<p class="success">✓ ${result.message}</p>`;
+                document.getElementById('couponCode').value = '';
+            } else {
+                messageDiv.innerHTML = `<p class="error">✗ ${result.message}</p>`;
+            }
+        }
+
+        // Clear cart
+        function clearCart() {
+            if (confirm('Are you sure you want to clear the cart?')) {
+                cart.clear();
+                document.getElementById('couponCode').value = '';
+                document.getElementById('couponMessage').innerHTML = '';
+            }
+        }
+    </script>
+</body>
+</html>

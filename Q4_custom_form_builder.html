@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Form Builder</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        #formContainer {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        #output {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        #output h3 {
+            margin-top: 0;
+            color: #2e7d32;
+        }
+
+        #output pre {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h2>Dynamic Form Builder</h2>
+    <div id="formContainer"></div>
+    <div id="output"></div>
+
+    <script>
+        "use strict";
+
+        // FormBuilder class
+        class FormBuilder {
+            constructor(fields) {
+                this.fields = fields;
+                this.formElement = null;
+            }
+
+            // Method to build and render the form
+            buildForm() {
+                let formHTML = '<form id="dynamicForm">';
+
+                this.fields.forEach((field, index) => {
+                    formHTML += `
+                        <div class="form-group">
+                            <label for="field${index}">${field.label}${field.required ? ' *' : ''}</label>
+                    `;
+
+                    switch(field.type) {
+                        case 'text':
+                        case 'email':
+                        case 'number':
+                        case 'password':
+                            formHTML += `<input 
+                                type="${field.type}" 
+                                id="field${index}" 
+                                name="${field.name || field.label.toLowerCase().replace(/\s/g, '_')}"
+                                placeholder="${field.placeholder || ''}"
+                                ${field.required ? 'required' : ''}
+                            >`;
+                            break;
+
+                        case 'select':
+                            formHTML += `<select id="field${index}" name="${field.name || field.label.toLowerCase().replace(/\s/g, '_')}" ${field.required ? 'required' : ''}>`;
+                            formHTML += `<option value="">Select ${field.label}</option>`;
+                            field.options.forEach(option => {
+                                formHTML += `<option value="${option}">${option}</option>`;
+                            });
+                            formHTML += `</select>`;
+                            break;
+
+                        case 'textarea':
+                            formHTML += `<textarea 
+                                id="field${index}" 
+                                name="${field.name || field.label.toLowerCase().replace(/\s/g, '_')}"
+                                rows="4"
+                                placeholder="${field.placeholder || ''}"
+                                ${field.required ? 'required' : ''}
+                            ></textarea>`;
+                            break;
+                    }
+
+                    formHTML += `</div>`;
+                });
+
+                formHTML += '<button type="submit">Submit</button>';
+                formHTML += '</form>';
+
+                return formHTML;
+            }
+
+            // Method to render form in container
+            render(containerId) {
+                const container = document.getElementById(containerId);
+                container.innerHTML = this.buildForm();
+                
+                // Store reference to form element
+                this.formElement = document.getElementById('dynamicForm');
+                
+                // Add submit event listener
+                this.formElement.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.handleSubmit();
+                });
+            }
+
+            // Method to get form data
+            getFormData() {
+                const formData = {};
+                const inputs = this.formElement.querySelectorAll('input, select, textarea');
+
+                inputs.forEach(input => {
+                    formData[input.name] = input.value;
+                });
+
+                return formData;
+            }
+
+            // Handle form submission
+            handleSubmit() {
+                const data = this.getFormData();
+                
+                // Display output
+                const outputDiv = document.getElementById('output');
+                outputDiv.innerHTML = `
+                    <h3>Form Data Submitted</h3>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+                outputDiv.style.display = 'block';
+
+                // Log to console
+                console.log('Form Data:', data);
+
+                // Reset form
+                this.formElement.reset();
+            }
+        }
+
+        // Define form fields
+        const formFields = [
+            { type: 'text', label: 'Username', placeholder: 'Enter username', required: true },
+            { type: 'email', label: 'Email', placeholder: 'Enter email', required: true },
+            { type: 'number', label: 'Age', placeholder: 'Enter age', required: false },
+            { type: 'password', label: 'Password', placeholder: 'Enter password', required: true },
+            { 
+                type: 'select', 
+                label: 'Country', 
+                options: ['India', 'USA', 'UK', 'Canada', 'Australia'],
+                required: true 
+            },
+            { type: 'textarea', label: 'Address', placeholder: 'Enter your address', required: false }
+        ];
+
+        // Create form instance and render
+        const formBuilder = new FormBuilder(formFields);
+        formBuilder.render('formContainer');
+    </script>
+</body>
+</html>
