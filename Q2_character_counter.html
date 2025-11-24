@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Character Counter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            width: 500px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .textarea-wrapper {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 200px;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            font-family: Arial, sans-serif;
+            resize: none;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .counter-display {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            padding: 10px;
+            background: #f5f5f5;
+            border-radius: 5px;
+        }
+
+        .counter {
+            font-size: 18px;
+            font-weight: bold;
+            color: #4CAF50;
+            transition: color 0.3s;
+        }
+
+        .counter.warning {
+            color: #FFA500;
+        }
+
+        .counter.danger {
+            color: #f44336;
+        }
+
+        .info {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .reset-btn {
+            width: 100%;
+            padding: 12px;
+            background: #f44336;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .reset-btn:hover {
+            background: #da190b;
+        }
+
+        .message {
+            text-align: center;
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .message.warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+            display: block;
+        }
+
+        .message.danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✍️ Live Character Counter</h1>
+        
+        <div class="textarea-wrapper">
+            <textarea id="textArea" placeholder="Start typing... (Max 100 characters)"></textarea>
+        </div>
+
+        <div class="counter-display">
+            <span class="info">Characters remaining:</span>
+            <span class="counter" id="counter">100</span>
+        </div>
+
+        <div class="message" id="message"></div>
+
+        <button class="reset-btn" id="resetBtn">Reset</button>
+    </div>
+
+    <script>
+        "use strict";
+
+        // Get DOM elements
+        const textArea = document.getElementById('textArea');
+        const counter = document.getElementById('counter');
+        const message = document.getElementById('message');
+        const resetBtn = document.getElementById('resetBtn');
+
+        // Maximum character limit
+        const MAX_CHARS = 100;
+        const WARNING_THRESHOLD = 20; // Show warning when 20 chars left
+
+        // Update character count
+        function updateCounter() {
+            const currentLength = textArea.value.length;
+            const remaining = MAX_CHARS - currentLength;
+
+            // Update counter display
+            counter.textContent = remaining;
+
+            // Remove all classes first
+            counter.classList.remove('warning', 'danger');
+            message.classList.remove('warning', 'danger');
+            message.style.display = 'none';
+
+            // Apply color based on remaining characters
+            if (remaining === 0) {
+                // Red when at limit
+                counter.classList.add('danger');
+                message.classList.add('danger');
+                message.textContent = '⚠️ Character limit reached! No more typing allowed.';
+                message.style.display = 'block';
+            } else if (remaining <= WARNING_THRESHOLD) {
+                // Yellow when approaching limit
+                counter.classList.add('warning');
+                message.classList.add('warning');
+                message.textContent = `⚡ Warning: Only ${remaining} characters left!`;
+                message.style.display = 'block';
+            }
+
+            console.log(`Characters: ${currentLength}/${MAX_CHARS}, Remaining: ${remaining}`);
+        }
+
+        // Handle text input with character limit
+        textArea.addEventListener('input', (e) => {
+            const currentLength = textArea.value.length;
+
+            // If exceeded limit, prevent further typing
+            if (currentLength > MAX_CHARS) {
+                textArea.value = textArea.value.substring(0, MAX_CHARS);
+            }
+
+            updateCounter();
+        });
+
+        // Prevent typing when at limit using keydown and preventDefault
+        textArea.addEventListener('keydown', (e) => {
+            const currentLength = textArea.value.length;
+            
+            // Allow backspace, delete, arrow keys, etc.
+            const allowedKeys = ['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Tab'];
+            
+            // Allow Ctrl/Cmd shortcuts (like Ctrl+A, Ctrl+C, etc.)
+            if (e.ctrlKey || e.metaKey) {
+                return;
+            }
+
+            // If at limit and trying to type a character
+            if (currentLength >= MAX_CHARS && !allowedKeys.includes(e.key)) {
+                e.preventDefault();
+                console.log('Typing prevented: Character limit reached');
+                
+                // Shake animation for feedback
+                textArea.style.animation = 'shake 0.3s';
+                setTimeout(() => {
+                    textArea.style.animation = '';
+                }, 300);
+            }
+        });
+
+        // Prevent paste if it would exceed limit
+        textArea.addEventListener('paste', (e) => {
+            const pastedText = e.clipboardData.getData('text');
+            const currentLength = textArea.value.length;
+            const remaining = MAX_CHARS - currentLength;
+
+            if (pastedText.length > remaining) {
+                e.preventDefault();
+                
+                // Only paste what fits
+                const allowedText = pastedText.substring(0, remaining);
+                document.execCommand('insertText', false, allowedText);
+                
+                console.log('Paste truncated to fit character limit');
+            }
+        });
+
+        // Reset button functionality
+        resetBtn.addEventListener('click', () => {
+            textArea.value = '';
+            updateCounter();
+            message.style.display = 'none';
+            textArea.focus();
+            console.log('Textarea reset');
+        });
+
+        // Initialize counter
+        updateCounter();
+
+        // Add shake animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                25% { transform: translateX(-5px); }
+                75% { transform: translateX(5px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

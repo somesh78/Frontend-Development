@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme Switcher</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.5s, color 0.5s;
+        }
+
+        /* Light Theme (Default) */
+        body[data-theme="light"] {
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        /* Dark Theme */
+        body[data-theme="dark"] {
+            background: #1a1a1a;
+            color: #f5f5f5;
+        }
+
+        /* Blue Theme */
+        body[data-theme="blue"] {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        body[data-theme="light"] .container {
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        body[data-theme="dark"] .container {
+            background: #2a2a2a;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            font-size: 36px;
+        }
+
+        p {
+            margin-bottom: 30px;
+            font-size: 18px;
+            opacity: 0.8;
+        }
+
+        .theme-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .theme-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .theme-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .theme-btn:active {
+            transform: translateY(0);
+        }
+
+        .theme-btn.light {
+            background: linear-gradient(135deg, #f5f5f5, #e0e0e0);
+            color: #333;
+        }
+
+        .theme-btn.dark {
+            background: linear-gradient(135deg, #424242, #1a1a1a);
+            color: white;
+        }
+
+        .theme-btn.blue {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .current-theme {
+            margin-top: 30px;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        body[data-theme="light"] .current-theme {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        body[data-theme="dark"] .current-theme {
+            background: #424242;
+            color: #90caf9;
+        }
+
+        body[data-theme="blue"] .current-theme {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .feature-card {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        body[data-theme="light"] .feature-card {
+            background: #f9f9f9;
+            border-left: 4px solid #4CAF50;
+        }
+
+        body[data-theme="dark"] .feature-card {
+            background: #333;
+            border-left: 4px solid #90caf9;
+        }
+
+        body[data-theme="blue"] .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-left: 4px solid white;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .feature-card ul {
+            margin-left: 20px;
+        }
+
+        .feature-card li {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body data-theme="light">
+    <div class="container">
+        <h1>🎨 Theme Switcher</h1>
+        <p>Choose your preferred theme using the buttons below</p>
+
+        <div class="theme-buttons">
+            <button class="theme-btn light" onclick="switchTheme('light')">
+                ☀️ Light Theme
+            </button>
+            <button class="theme-btn dark" onclick="switchTheme('dark')">
+                🌙 Dark Theme
+            </button>
+            <button class="theme-btn blue" onclick="switchTheme('blue')">
+                💙 Blue Theme
+            </button>
+        </div>
+
+        <div class="current-theme" id="currentTheme">
+            Current Theme: Light
+        </div>
+
+        <div class="feature-card">
+            <h3>Theme Features:</h3>
+            <ul>
+                <li>Smooth color transitions</li>
+                <li>Theme persistence using setAttribute()</li>
+                <li>Custom data-theme attribute</li>
+                <li>Responsive design</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        "use strict";
+
+        // Get body element
+        const body = document.body;
+        const currentThemeDisplay = document.getElementById('currentTheme');
+
+        /**
+         * Switch theme function
+         * Uses setAttribute() to manipulate data-theme attribute
+         */
+        function switchTheme(theme) {
+            // Set data-theme attribute using setAttribute()
+            body.setAttribute('data-theme', theme);
+
+            // Update current theme display
+            const themeNames = {
+                'light': 'Light',
+                'dark': 'Dark',
+                'blue': 'Blue'
+            };
+
+            currentThemeDisplay.textContent = `Current Theme: ${themeNames[theme]}`;
+
+            // Save to localStorage for persistence
+            localStorage.setItem('selectedTheme', theme);
+
+            // Log the change
+            console.log(`Theme switched to: ${theme}`);
+            console.log(`data-theme attribute value:`, body.getAttribute('data-theme'));
+        }
+
+        /**
+         * Load saved theme on page load
+         */
+        function loadSavedTheme() {
+            const savedTheme = localStorage.getItem('selectedTheme');
+            
+            if (savedTheme) {
+                switchTheme(savedTheme);
+                console.log('Loaded saved theme:', savedTheme);
+            } else {
+                console.log('No saved theme found, using default (light)');
+            }
+        }
+
+        /**
+         * Demonstrate setAttribute() usage
+         */
+        function demonstrateSetAttribute() {
+            console.log('=== setAttribute() Demonstration ===');
+            console.log('Current data-theme:', body.getAttribute('data-theme'));
+            
+            // Show that we can read the attribute
+            console.log('Has data-theme attribute:', body.hasAttribute('data-theme'));
+            
+            // Show all attributes
+            console.log('All body attributes:', Array.from(body.attributes).map(attr => 
+                `${attr.name}="${attr.value}"`
+            ));
+        }
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadSavedTheme();
+            demonstrateSetAttribute();
+        });
+
+        // Expose switchTheme to global scope for onclick handlers
+        window.switchTheme = switchTheme;
+    </script>
+</body>
+</html>

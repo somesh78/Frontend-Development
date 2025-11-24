@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Step Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            width: 500px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .progress-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            background: #e0e0e0;
+            margin: 0 5px;
+            border-radius: 5px;
+            font-size: 14px;
+            color: #666;
+            transition: all 0.3s;
+        }
+
+        .step.active {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+
+        .step.completed {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .form-step {
+            display: none;
+        }
+
+        .form-step.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        input.error {
+            border-color: #f44336;
+        }
+
+        .error-message {
+            color: #f44336;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-back {
+            background: #757575;
+            color: white;
+        }
+
+        .btn-back:hover {
+            background: #616161;
+        }
+
+        .btn-next, .btn-submit {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-next:hover, .btn-submit:hover {
+            background: #5568d3;
+        }
+
+        .btn-back:disabled {
+            background: #e0e0e0;
+            color: #999;
+            cursor: not-allowed;
+        }
+
+        .summary {
+            display: none;
+        }
+
+        .summary.show {
+            display: block;
+        }
+
+        .summary-card {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 5px;
+            border-left: 4px solid #4CAF50;
+        }
+
+        .summary-card h2 {
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+
+        .summary-item {
+            margin-bottom: 15px;
+        }
+
+        .summary-item strong {
+            color: #555;
+        }
+
+        .summary-item span {
+            color: #333;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📝 Multi-Step Registration</h1>
+
+        <div class="progress-bar">
+            <div class="step active" id="stepIndicator1">Step 1: Name</div>
+            <div class="step" id="stepIndicator2">Step 2: Email</div>
+            <div class="step" id="stepIndicator3">Step 3: Password</div>
+        </div>
+
+        <form id="multiStepForm">
+            <!-- Step 1: Name -->
+            <div class="form-step active" id="step1">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" placeholder="Enter your full name">
+                    <div class="error-message" id="nameError">Name must be at least 3 characters</div>
+                </div>
+            </div>
+
+            <!-- Step 2: Email -->
+            <div class="form-step" id="step2">
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" placeholder="Enter your email">
+                    <div class="error-message" id="emailError">Please enter a valid email address</div>
+                </div>
+            </div>
+
+            <!-- Step 3: Password -->
+            <div class="form-step" id="step3">
+                <div class="form-group">
+                    <label for="password">Password *</label>
+                    <input type="password" id="password" placeholder="Enter password">
+                    <div class="error-message" id="passwordError">Password must be at least 6 characters</div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button type="button" class="btn-back" id="backBtn">Back</button>
+                <button type="button" class="btn-next" id="nextBtn">Next</button>
+                <button type="submit" class="btn-submit" id="submitBtn" style="display: none;">Submit</button>
+            </div>
+        </form>
+
+        <!-- Summary Section -->
+        <div class="summary" id="summary">
+            <div class="summary-card">
+                <h2>✅ Registration Complete!</h2>
+                <div class="summary-item">
+                    <strong>Name:</strong><br>
+                    <span id="summaryName"></span>
+                </div>
+                <div class="summary-item">
+                    <strong>Email:</strong><br>
+                    <span id="summaryEmail"></span>
+                </div>
+                <div class="summary-item">
+                    <strong>Password:</strong><br>
+                    <span>••••••••</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        "use strict";
+
+        // Get DOM elements
+        const form = document.getElementById('multiStepForm');
+        const backBtn = document.getElementById('backBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const summary = document.getElementById('summary');
+
+        // Form inputs
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+
+        // Current step
+        let currentStep = 1;
+        const totalSteps = 3;
+
+        // Validation functions
+        function validateName() {
+            const value = nameInput.value.trim();
+            const error = document.getElementById('nameError');
+
+            if (value.length < 3) {
+                nameInput.classList.add('error');
+                error.classList.add('show');
+                return false;
+            }
+
+            nameInput.classList.remove('error');
+            error.classList.remove('show');
+            return true;
+        }
+
+        function validateEmail() {
+            const value = emailInput.value.trim();
+            const error = document.getElementById('emailError');
+            const emailRegex = /^[^\s]+@[^\s]+\.[^\s]+$/;
+
+            if (!emailRegex.test(value)) {
+                emailInput.classList.add('error');
+                error.classList.add('show');
+                return false;
+            }
+
+            emailInput.classList.remove('error');
+            error.classList.remove('show');
+            return true;
+        }
+
+        function validatePassword() {
+            const value = passwordInput.value;
+            const error = document.getElementById('passwordError');
+
+            if (value.length < 6) {
+                passwordInput.classList.add('error');
+                error.classList.add('show');
+                return false;
+            }
+
+            passwordInput.classList.remove('error');
+            error.classList.remove('show');
+            return true;
+        }
+
+        // Update form display
+        function updateFormDisplay() {
+            // Hide all steps
+            document.querySelectorAll('.form-step').forEach(step => {
+                step.classList.remove('active');
+            });
+
+            // Show current step
+            document.getElementById(`step${currentStep}`).classList.add('active');
+
+            // Update progress indicators
+            for (let i = 1; i <= totalSteps; i++) {
+                const indicator = document.getElementById(`stepIndicator${i}`);
+                indicator.classList.remove('active', 'completed');
+
+                if (i < currentStep) {
+                    indicator.classList.add('completed');
+                } else if (i === currentStep) {
+                    indicator.classList.add('active');
+                }
+            }
+
+            // Update buttons
+            backBtn.disabled = currentStep === 1;
+
+            if (currentStep === totalSteps) {
+                nextBtn.style.display = 'none';
+                submitBtn.style.display = 'block';
+            } else {
+                nextBtn.style.display = 'block';
+                submitBtn.style.display = 'none';
+            }
+
+            console.log(`Current step: ${currentStep}/${totalSteps}`);
+        }
+
+        // Next button handler
+        nextBtn.addEventListener('click', () => {
+            let isValid = false;
+
+            // Validate current step
+            if (currentStep === 1) {
+                isValid = validateName();
+            } else if (currentStep === 2) {
+                isValid = validateEmail();
+            }
+
+            if (isValid) {
+                currentStep++;
+                updateFormDisplay();
+            } else {
+                console.log('Validation failed for step', currentStep);
+            }
+        });
+
+        // Back button handler
+        backBtn.addEventListener('click', () => {
+            if (currentStep > 1) {
+                currentStep--;
+                updateFormDisplay();
+            }
+        });
+
+        // Form submission
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Validate password (final step)
+            if (validatePassword()) {
+                // Show summary
+                form.style.display = 'none';
+                summary.classList.add('show');
+
+                document.getElementById('summaryName').textContent = nameInput.value;
+                document.getElementById('summaryEmail').textContent = emailInput.value;
+
+                console.log('Form submitted successfully!');
+                console.log('Data:', {
+                    name: nameInput.value,
+                    email: emailInput.value,
+                    password: '***hidden***'
+                });
+            }
+        });
+
+        // Real-time validation
+        nameInput.addEventListener('input', validateName);
+        emailInput.addEventListener('input', validateEmail);
+        passwordInput.addEventListener('input', validatePassword);
+
+        // Initialize
+        updateFormDisplay();
+    </script>
+</body>
+</html>

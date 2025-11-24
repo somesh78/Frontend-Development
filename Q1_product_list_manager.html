@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Product List Manager</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            background: #f5f5f5;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .add-product {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        #productInput {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        #addBtn {
+            padding: 12px 24px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #addBtn:hover {
+            background: #45a049;
+        }
+
+        #productList {
+            list-style: none;
+        }
+
+        .product-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: #f9f9f9;
+            border-radius: 5px;
+            border-left: 4px solid #4CAF50;
+        }
+
+        .product-name {
+            flex: 1;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .product-name.editing {
+            background: white;
+            border: 2px solid #2196F3;
+            padding: 5px 10px;
+            border-radius: 3px;
+            outline: none;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .edit-btn, .delete-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .edit-btn {
+            background: #2196F3;
+            color: white;
+        }
+
+        .edit-btn:hover {
+            background: #0b7dda;
+        }
+
+        .delete-btn {
+            background: #f44336;
+            color: white;
+        }
+
+        .delete-btn:hover {
+            background: #da190b;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #999;
+            padding: 40px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📦 Product List Manager</h1>
+        
+        <div class="add-product">
+            <input type="text" id="productInput" placeholder="Enter product name...">
+            <button id="addBtn">Add Product</button>
+        </div>
+
+        <ul id="productList">
+            <li class="empty-message">No products yet. Add one above!</li>
+        </ul>
+    </div>
+
+    <script>
+        "use strict";
+
+        // Get DOM elements
+        const productInput = document.getElementById('productInput');
+        const addBtn = document.getElementById('addBtn');
+        const productList = document.getElementById('productList');
+
+        // Product ID counter
+        let productIdCounter = 1;
+
+        // Add product function
+        function addProduct() {
+            const productName = productInput.value.trim();
+            
+            if (productName === '') {
+                alert('Please enter a product name');
+                return;
+            }
+
+            // Remove empty message if it exists
+            const emptyMsg = productList.querySelector('.empty-message');
+            if (emptyMsg) {
+                emptyMsg.remove();
+            }
+
+            // Create product item
+            const productItem = document.createElement('li');
+            productItem.className = 'product-item';
+            productItem.dataset.id = productIdCounter++;
+
+            productItem.innerHTML = `
+                <span class="product-name">${productName}</span>
+                <div class="product-actions">
+                    <button class="edit-btn" data-action="edit">Edit</button>
+                    <button class="delete-btn" data-action="delete">Delete</button>
+                </div>
+            `;
+
+            productList.appendChild(productItem);
+            productInput.value = '';
+            productInput.focus();
+
+            console.log('Product added:', productName);
+        }
+
+        // Add product on button click
+        addBtn.addEventListener('click', addProduct);
+
+        // Add product on Enter key
+        productInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                addProduct();
+            }
+        });
+
+        // Event delegation for Edit and Delete buttons
+        productList.addEventListener('click', (e) => {
+            const action = e.target.dataset.action;
+            
+            if (!action) return; // Ignore clicks not on action buttons
+
+            const productItem = e.target.closest('.product-item');
+            const productNameSpan = productItem.querySelector('.product-name');
+
+            if (action === 'edit') {
+                handleEdit(productNameSpan, productItem);
+            } else if (action === 'delete') {
+                handleDelete(productItem);
+            }
+        });
+
+        // Handle Edit functionality
+        function handleEdit(productNameSpan, productItem) {
+            // Check if already editing
+            if (productNameSpan.contentEditable === 'true') return;
+
+            // Make span editable
+            const originalText = productNameSpan.textContent;
+            productNameSpan.contentEditable = 'true';
+            productNameSpan.classList.add('editing');
+            productNameSpan.focus();
+
+            // Select all text
+            const range = document.createRange();
+            range.selectNodeContents(productNameSpan);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+
+            console.log('Editing product:', originalText);
+
+            // Save on Enter key
+            function saveOnEnter(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    saveEdit();
+                }
+            }
+
+            // Save on blur (clicking outside)
+            function saveEdit() {
+                const newText = productNameSpan.textContent.trim();
+                
+                if (newText === '') {
+                    productNameSpan.textContent = originalText;
+                } else {
+                    console.log('Product updated:', originalText, '→', newText);
+                }
+
+                productNameSpan.contentEditable = 'false';
+                productNameSpan.classList.remove('editing');
+                
+                // Remove event listeners
+                productNameSpan.removeEventListener('keypress', saveOnEnter);
+                productNameSpan.removeEventListener('blur', saveEdit);
+            }
+
+            // Add event listeners
+            productNameSpan.addEventListener('keypress', saveOnEnter);
+            productNameSpan.addEventListener('blur', saveEdit);
+        }
+
+        // Handle Delete functionality
+        function handleDelete(productItem) {
+            const productName = productItem.querySelector('.product-name').textContent;
+            
+            if (confirm(`Delete "${productName}"?`)) {
+                productItem.remove();
+                console.log('Product deleted:', productName);
+
+                // Show empty message if no products left
+                if (productList.children.length === 0) {
+                    productList.innerHTML = '<li class="empty-message">No products yet. Add one above!</li>';
+                }
+            }
+        }
+
+        // Demonstrate event delegation benefit
+        console.log('Event delegation setup: One listener handles all Edit/Delete buttons');
+    </script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Table Filter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            background: #f5f5f5;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .search-box {
+            margin-bottom: 20px;
+        }
+
+        #searchInput {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        #searchInput:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        thead {
+            background: #4CAF50;
+            color: white;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            font-weight: bold;
+        }
+
+        tbody tr {
+            transition: background 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #f5f5f5;
+        }
+
+        tbody tr.hidden {
+            display: none;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+            font-style: italic;
+            display: none;
+        }
+
+        .no-results.show {
+            display: block;
+        }
+
+        .highlight {
+            background-color: yellow;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎓 Student Database Filter</h1>
+
+        <div class="search-box">
+            <input 
+                type="text" 
+                id="searchInput" 
+                placeholder="Search by name, branch, or CGPA..."
+            >
+        </div>
+
+        <table id="studentTable">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Branch</th>
+                    <th>CGPA</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <tr>
+                    <td>Rahul Sharma</td>
+                    <td>Computer Science</td>
+                    <td>8.5</td>
+                </tr>
+                <tr>
+                    <td>Priya Singh</td>
+                    <td>Electronics</td>
+                    <td>9.2</td>
+                </tr>
+                <tr>
+                    <td>Amit Kumar</td>
+                    <td>Mechanical</td>
+                    <td>7.8</td>
+                </tr>
+                <tr>
+                    <td>Sneha Patel</td>
+                    <td>Computer Science</td>
+                    <td>9.0</td>
+                </tr>
+                <tr>
+                    <td>Vikram Reddy</td>
+                    <td>Civil</td>
+                    <td>8.2</td>
+                </tr>
+                <tr>
+                    <td>Ananya Das</td>
+                    <td>Electronics</td>
+                    <td>8.9</td>
+                </tr>
+                <tr>
+                    <td>Rohan Verma</td>
+                    <td>Computer Science</td>
+                    <td>7.5</td>
+                </tr>
+                <tr>
+                    <td>Kavya Nair</td>
+                    <td>Mechanical</td>
+                    <td>8.7</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="no-results" id="noResults">
+            No results found
+        </div>
+    </div>
+
+    <script>
+        "use strict";
+
+        // Get DOM elements
+        const searchInput = document.getElementById('searchInput');
+        const tableBody = document.getElementById('tableBody');
+        const noResults = document.getElementById('noResults');
+        const allRows = tableBody.getElementsByTagName('tr');
+
+        // Filter function
+        function filterTable() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            let visibleCount = 0;
+
+            // Loop through all table rows
+            for (let i = 0; i < allRows.length; i++) {
+                const row = allRows[i];
+                const cells = row.getElementsByTagName('td');
+                let found = false;
+
+                // Search in all cells of the row
+                for (let j = 0; j < cells.length; j++) {
+                    const cellText = cells[j].textContent.toLowerCase();
+                    
+                    if (cellText.includes(searchTerm)) {
+                        found = true;
+                        break;
+                    }
+                }
+
+                // Show or hide row based on search result
+                if (found || searchTerm === '') {
+                    row.classList.remove('hidden');
+                    visibleCount++;
+                } else {
+                    row.classList.add('hidden');
+                }
+            }
+
+            // Show "No results" message if no rows visible
+            if (visibleCount === 0) {
+                noResults.classList.add('show');
+            } else {
+                noResults.classList.remove('show');
+            }
+
+            console.log(`Search: "${searchTerm}" - ${visibleCount} results found`);
+        }
+
+        // Use input event for real-time filtering
+        searchInput.addEventListener('input', filterTable);
+
+        // Log event demonstration
+        console.log('=== Real-Time Table Filter ===');
+        console.log('Using "input" event for real-time filtering');
+        console.log('Case-insensitive search across all columns');
+        console.log(`Total students: ${allRows.length}`);
+    </script>
+</body>
+</html>
