@@ -1,0 +1,100 @@
+{
+  "timetable": [
+    {
+      "id": 1,
+      "day": "Monday",
+      "subject": "Data Structures",
+      "faculty": "Dr. Rajesh Kumar",
+      "time": "9:00 AM - 10:30 AM",
+      "room": "CS-101"
+    },
+    {
+      "id": 2,
+      "day": "Monday",
+      "subject": "Database Management",
+      "faculty": "Prof. Priya Sharma",
+      "time": "11:00 AM - 12:30 PM",
+      "room": "CS-102"
+    },
+    {
+      "id": 3,
+      "day": "Monday",
+      "subject": "Web Development",
+      "faculty": "Mr. Amit Patel",
+      "time": "2:00 PM - 3:30 PM",
+      "room": "Lab-1"
+    },
+    {
+      "id": 4,
+      "day": "Tuesday",
+      "subject": "Algorithms",
+      "faculty": "Dr. Sneha Reddy",
+      "time": "9:00 AM - 10:30 AM",
+      "room": "CS-103"
+    },
+    {
+      "id": 5,
+      "day": "Tuesday",
+      "subject": "Operating Systems",
+      "faculty": "Prof. Vikram Singh",
+      "time": "11:00 AM - 12:30 PM",
+      "room": "CS-104"
+    },
+    {
+      "id": 6,
+      "day": "Wednesday",
+      "subject": "Computer Networks",
+      "faculty": "Dr. Anjali Verma",
+      "time": "9:00 AM - 10:30 AM",
+      "room": "CS-105"
+    },
+    {
+      "id": 7,
+      "day": "Wednesday",
+      "subject": "Software Engineering",
+      "faculty": "Prof. Rahul Mehta",
+      "time": "11:00 AM - 12:30 PM",
+      "room": "CS-106"
+    },
+    {
+      "id": 8,
+      "day": "Wednesday",
+      "subject": "Machine Learning",
+      "faculty": "Dr. Kavita Joshi",
+      "time": "2:00 PM - 3:30 PM",
+      "room": "Lab-2"
+    },
+    {
+      "id": 9,
+      "day": "Thursday",
+      "subject": "Cloud Computing",
+      "faculty": "Mr. Suresh Iyer",
+      "time": "9:00 AM - 10:30 AM",
+      "room": "CS-107"
+    },
+    {
+      "id": 10,
+      "day": "Thursday",
+      "subject": "Artificial Intelligence",
+      "faculty": "Dr. Neha Gupta",
+      "time": "11:00 AM - 12:30 PM",
+      "room": "CS-108"
+    },
+    {
+      "id": 11,
+      "day": "Friday",
+      "subject": "Mobile App Development",
+      "faculty": "Prof. Arjun Nair",
+      "time": "9:00 AM - 10:30 AM",
+      "room": "Lab-3"
+    },
+    {
+      "id": 12,
+      "day": "Friday",
+      "subject": "Cyber Security",
+      "faculty": "Dr. Pooja Desai",
+      "time": "11:00 AM - 12:30 PM",
+      "room": "CS-109"
+    }
+  ]
+}

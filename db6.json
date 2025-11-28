@@ -1,0 +1,39 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Rahul Kumar",
+      "email": "rahul.kumar@example.com",
+      "phone": "+91-9876543210",
+      "registeredAt": "2024-01-15T10:30:00Z"
+    },
+    {
+      "id": 2,
+      "name": "Priya Sharma",
+      "email": "priya.sharma@example.com",
+      "phone": "+91-9876543211",
+      "registeredAt": "2024-01-16T14:20:00Z"
+    },
+    {
+      "id": 3,
+      "name": "Amit Patel",
+      "email": "amit.patel@example.com",
+      "phone": "+91-9876543212",
+      "registeredAt": "2024-01-17T09:15:00Z"
+    },
+    {
+      "id": 4,
+      "name": "Sneha Reddy",
+      "email": "sneha.reddy@example.com",
+      "phone": "+91-9876543213",
+      "registeredAt": "2024-01-18T11:45:00Z"
+    },
+    {
+      "id": 5,
+      "name": "Vikram Singh",
+      "email": "vikram.singh@example.com",
+      "phone": "+91-9876543214",
+      "registeredAt": "2024-01-19T16:30:00Z"
+    }
+  ]
+}

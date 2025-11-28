@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q1: Real-Time Live Search</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .search-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            font-size: 20px;
+        }
+
+        .loading-indicator {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            color: #667eea;
+            font-size: 18px;
+        }
+
+        .loading-indicator.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .results-container {
+            min-height: 200px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .product-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            background: #e9ecef;
+        }
+
+        .product-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 16px;
+            line-height: 1.4;
+        }
+
+        .product-price {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .product-category {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .no-results-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .no-results-text {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .results-count {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-box h3 {
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .info-box p {
+            color: #666;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 768px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Real-Time Live Search</h1>
+        
+        <div class="search-section">
+            <div class="info-box">
+                <h3>📌 How to Use:</h3>
+                <p>Start typing in the search box to find products instantly. Try searching for "iPhone", "Samsung", "Laptop", etc.</p>
+            </div>
+
+            <div class="search-box">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="search-input" 
+                    placeholder="Search for products..."
+                    autocomplete="off"
+                >
+                <span class="search-icon">🔍</span>
+            </div>
+
+            <div class="loading-indicator" id="loadingIndicator">
+                <div class="spinner"></div>
+                <div>Searching products...</div>
+            </div>
+
+            <div class="results-container" id="resultsContainer">
+                <div class="results-count" id="resultsCount"></div>
+                <div class="product-grid" id="productGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Q1: Real-Time Live Search (jQuery AJAX)
+        // API Base URL - Update this to your JSON Server port
+        const API_URL = 'http://localhost:3001/products';
+
+        let searchTimeout;
+
+        // Initialize: Load all products on page load
+        $(document).ready(function() {
+            loadAllProducts();
+
+            // Search input event handler
+            $('#searchInput').on('input', function() {
+                const searchQuery = $(this).val().trim();
+                
+                // Clear previous timeout
+                clearTimeout(searchTimeout);
+                
+                // Debounce search (wait 300ms after user stops typing)
+                searchTimeout = setTimeout(function() {
+                    if (searchQuery === '') {
+                        loadAllProducts();
+                    } else {
+                        searchProducts(searchQuery);
+                    }
+                }, 300);
+            });
+        });
+
+        /**
+         * Load all products (initial load)
+         */
+        function loadAllProducts() {
+            showLoading();
+            
+            $.ajax({
+                url: API_URL,
+                method: 'GET',
+                success: function(products) {
+                    hideLoading();
+                    displayProducts(products, '');
+                },
+                error: function(xhr, status, error) {
+                    hideLoading();
+                    showError('Failed to load products. Make sure JSON Server is running on port 3001.');
+                    console.error('Error:', error);
+                }
+            });
+        }
+
+        /**
+         * Search products using query parameter
+         * @param {string} query - Search query
+         */
+        function searchProducts(query) {
+            showLoading();
+            
+            $.ajax({
+                url: API_URL,
+                method: 'GET',
+                data: { q: query }, // Query parameter: ?q=value
+                success: function(products) {
+                    hideLoading();
+                    displayProducts(products, query);
+                    console.log(`Search for "${query}": ${products.length} results found`);
+                },
+                error: function(xhr, status, error) {
+                    hideLoading();
+                    showError('Search failed. Please try again.');
+                    console.error('Search error:', error);
+                }
+            });
+        }
+
+        /**
+         * Display products in grid
+         * @param {Array} products - Array of product objects
+         * @param {string} query - Search query (for highlighting)
+         */
+        function displayProducts(products, query) {
+            const $productGrid = $('#productGrid');
+            const $resultsCount = $('#resultsCount');
+            
+            // Clear previous results
+            $productGrid.empty();
+            
+            // Update results count
+            if (query) {
+                $resultsCount.text(`Found ${products.length} result(s) for "${query}"`);
+            } else {
+                $resultsCount.text(`Showing all ${products.length} products`);
+            }
+
+            // Check if products array is empty
+            if (products.length === 0) {
+                showNoResults(query);
+                return;
+            }
+
+            // Display each product
+            products.forEach(function(product) {
+                const productCard = createProductCard(product);
+                $productGrid.append(productCard);
+            });
+        }
+
+        /**
+         * Create product card HTML
+         * @param {Object} product - Product object
+         * @returns {jQuery} Product card element
+         */
+        function createProductCard(product) {
+            const formattedPrice = '₹' + product.price.toLocaleString('en-IN');
+            
+            return $(`
+                <div class="product-card">
+                    <img src="${product.image}" alt="${product.name}" class="product-image">
+                    <div class="product-name">${product.name}</div>
+                    <div class="product-price">${formattedPrice}</div>
+                    <span class="product-category">${product.category}</span>
+                </div>
+            `);
+        }
+
+        /**
+         * Show "No products found" message
+         * @param {string} query - Search query
+         */
+        function showNoResults(query) {
+            const message = query 
+                ? `No products found for "${query}"` 
+                : 'No products available';
+            
+            $('#productGrid').html(`
+                <div class="no-results" style="grid-column: 1/-1;">
+                    <div class="no-results-icon">😔</div>
+                    <div class="no-results-text">${message}</div>
+                </div>
+            `);
+        }
+
+        /**
+         * Show error message
+         * @param {string} message - Error message
+         */
+        function showError(message) {
+            $('#productGrid').html(`
+                <div class="no-results" style="grid-column: 1/-1;">
+                    <div class="no-results-icon">⚠️</div>
+                    <div class="no-results-text">${message}</div>
+                </div>
+            `);
+        }
+
+        /**
+         * Show loading indicator
+         */
+        function showLoading() {
+            $('#loadingIndicator').addClass('show');
+            $('#resultsContainer').hide();
+        }
+
+        /**
+         * Hide loading indicator
+         */
+        function hideLoading() {
+            $('#loadingIndicator').removeClass('show');
+            $('#resultsContainer').show();
+        }
+
+        // Log initialization
+        console.log('=== Live Search Initialized ===');
+        console.log('API URL:', API_URL);
+        console.log('Waiting for user input...');
+    </script>
+</body>
+</html>

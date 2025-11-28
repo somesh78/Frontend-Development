@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q5: College Timetable Viewer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e52d27 0%, #b31217 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .timetable-viewer {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #b31217;
+        }
+
+        .info-box h3 {
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .info-box p {
+            color: #666;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .controls label {
+            font-weight: 600;
+            color: #333;
+            font-size: 1.1rem;
+        }
+
+        .day-selector {
+            padding: 12px 20px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            background: white;
+            transition: border-color 0.3s;
+            min-width: 200px;
+        }
+
+        .day-selector:focus {
+            outline: none;
+            border-color: #b31217;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #b31217;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .timetable-container {
+            min-height: 300px;
+        }
+
+        .class-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 5px solid #b31217;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .class-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .class-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .class-subject {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .class-time {
+            background: #b31217;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .class-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .class-detail-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .class-detail-item .icon {
+            font-size: 1.2rem;
+        }
+
+        .class-detail-item strong {
+            color: #333;
+        }
+
+        .no-classes {
+            text-align: center;
+            padding: 80px 20px;
+            color: #999;
+        }
+
+        .no-classes-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .no-classes-text {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #666;
+        }
+
+        .day-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            color: white;
+        }
+
+        .day-header h2 {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+
+        .day-header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .class-count {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            color: #856404;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+            }
+
+            .class-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📅 College Timetable Viewer</h1>
+        
+        <div class="timetable-viewer">
+            <div class="info-box">
+                <h3>📌 How to Use:</h3>
+                <p>Select a weekday from the dropdown to view the class schedule for that day.</p>
+            </div>
+
+            <div class="controls">
+                <label for="daySelector">📆 Select Day:</label>
+                <select id="daySelector" class="day-selector">
+                    <option value="">Choose a day...</option>
+                    <option value="Monday">Monday</option>
+                    <option value="Tuesday">Tuesday</option>
+                    <option value="Wednesday">Wednesday</option>
+                    <option value="Thursday">Thursday</option>
+                    <option value="Friday">Friday</option>
+                    <option value="Saturday">Saturday</option>
+                    <option value="Sunday">Sunday</option>
+                </select>
+            </div>
+
+            <div id="loadingContainer" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <div>Loading timetable...</div>
+            </div>
+
+            <div class="timetable-container" id="timetableContainer">
+                <div class="no-classes">
+                    <div class="no-classes-icon">📚</div>
+                    <div class="no-classes-text">Select a day to view the timetable</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Q5: College Timetable Viewer (Fetch + Dynamic Rendering)
+        // API Base URL - Update this to your JSON Server port
+        const API_URL = 'http://localhost:3005/timetable';
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            const daySelector = document.getElementById('daySelector');
+            
+            // Add change event listener to dropdown
+            daySelector.addEventListener('change', function() {
+                const selectedDay = this.value;
+                if (selectedDay) {
+                    loadTimetable(selectedDay);
+                } else {
+                    showDefaultMessage();
+                }
+            });
+        });
+
+        /**
+         * Load timetable for selected day using Fetch
+         * @param {string} day - Selected day
+         */
+        async function loadTimetable(day) {
+            showLoading();
+            console.log(`Loading timetable for ${day}...`);
+
+            try {
+                // Fetch timetable with day query parameter
+                const response = await fetch(`${API_URL}?day=${day}`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const classes = await response.json();
+                hideLoading();
+                
+                console.log(`Found ${classes.length} classes for ${day}`);
+                displayTimetable(day, classes);
+
+            } catch (error) {
+                hideLoading();
+                console.error('Error loading timetable:', error);
+                showError('Failed to load timetable. Make sure JSON Server is running on port 3005.');
+            }
+        }
+
+        /**
+         * Display timetable for the day
+         * @param {string} day - Day name
+         * @param {Array} classes - Array of class objects
+         */
+        function displayTimetable(day, classes) {
+            const container = document.getElementById('timetableContainer');
+            
+            if (classes.length === 0) {
+                showNoClasses(day);
+                return;
+            }
+
+            // Sort classes by time
+            classes.sort((a, b) => {
+                const timeA = a.time.split(' - ')[0];
+                const timeB = b.time.split(' - ')[0];
+                return timeA.localeCompare(timeB);
+            });
+
+            // Build HTML
+            let html = `
+                <div class="day-header">
+                    <h2>${day}</h2>
+                    <p>Class Schedule</p>
+                </div>
+                <div class="class-count">
+                    📚 ${classes.length} ${classes.length === 1 ? 'class' : 'classes'} scheduled for today
+                </div>
+            `;
+
+            classes.forEach(classItem => {
+                html += createClassCard(classItem);
+            });
+
+            container.innerHTML = html;
+        }
+
+        /**
+         * Create class card HTML
+         * @param {Object} classItem - Class object
+         * @returns {string} HTML string
+         */
+        function createClassCard(classItem) {
+            return `
+                <div class="class-card">
+                    <div class="class-header">
+                        <div class="class-subject">${classItem.subject}</div>
+                        <div class="class-time">⏰ ${classItem.time}</div>
+                    </div>
+                    <div class="class-details">
+                        <div class="class-detail-item">
+                            <span class="icon">👨‍🏫</span>
+                            <span><strong>Faculty:</strong> ${classItem.faculty}</span>
+                        </div>
+                        <div class="class-detail-item">
+                            <span class="icon">🏫</span>
+                            <span><strong>Room:</strong> ${classItem.room}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        /**
+         * Show "No classes today" message
+         * @param {string} day - Day name
+         */
+        function showNoClasses(day) {
+            const container = document.getElementById('timetableContainer');
+            container.innerHTML = `
+                <div class="day-header">
+                    <h2>${day}</h2>
+                    <p>Class Schedule</p>
+                </div>
+                <div class="no-classes">
+                    <div class="no-classes-icon">🎉</div>
+                    <div class="no-classes-text">No classes today.</div>
+                    <p style="margin-top: 10px; color: #999;">Enjoy your free time!</p>
+                </div>
+            `;
+        }
+
+        /**
+         * Show default message
+         */
+        function showDefaultMessage() {
+            const container = document.getElementById('timetableContainer');
+            container.innerHTML = `
+                <div class="no-classes">
+                    <div class="no-classes-icon">📚</div>
+                    <div class="no-classes-text">Select a day to view the timetable</div>
+                </div>
+            `;
+        }
+
+        /**
+         * Show error message
+         * @param {string} message - Error message
+         */
+        function showError(message) {
+            const container = document.getElementById('timetableContainer');
+            container.innerHTML = `
+                <div class="no-classes">
+                    <div class="no-classes-icon">⚠️</div>
+                    <div class="no-classes-text">${message}</div>
+                </div>
+            `;
+        }
+
+        /**
+         * Show loading indicator
+         */
+        function showLoading() {
+            document.getElementById('loadingContainer').style.display = 'block';
+            document.getElementById('timetableContainer').style.display = 'none';
+        }
+
+        /**
+         * Hide loading indicator
+         */
+        function hideLoading() {
+            document.getElementById('loadingContainer').style.display = 'none';
+            document.getElementById('timetableContainer').style.display = 'block';
+        }
+
+        // Log initialization
+        console.log('=== College Timetable Viewer Initialized ===');
+        console.log('API URL:', API_URL);
+    </script>
+</body>
+</html>

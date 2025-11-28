@@ -1,0 +1,46 @@
+{
+  "employees": [
+    {
+      "id": 1,
+      "name": "Rajesh Kumar",
+      "department": "Engineering",
+      "status": "active",
+      "position": "Senior Developer"
+    },
+    {
+      "id": 2,
+      "name": "Priya Sharma",
+      "department": "Marketing",
+      "status": "active",
+      "position": "Marketing Manager"
+    },
+    {
+      "id": 3,
+      "name": "Amit Patel",
+      "department": "Sales",
+      "status": "inactive",
+      "position": "Sales Executive"
+    },
+    {
+      "id": 4,
+      "name": "Sneha Reddy",
+      "department": "HR",
+      "status": "active",
+      "position": "HR Specialist"
+    },
+    {
+      "id": 5,
+      "name": "Vikram Singh",
+      "department": "Engineering",
+      "status": "inactive",
+      "position": "DevOps Engineer"
+    },
+    {
+      "id": 6,
+      "name": "Anjali Verma",
+      "department": "Design",
+      "status": "active",
+      "position": "UI/UX Designer"
+    }
+  ]
+}

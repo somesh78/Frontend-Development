@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q4: Multi-API Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        .warning-box.show {
+            display: block;
+        }
+
+        .warning-box strong {
+            color: #856404;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .warning-box p {
+            color: #856404;
+            font-size: 14px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .stat-value {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .stat-sublabel {
+            font-size: 0.85rem;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        /* Skeleton Loading Styles */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            border-radius: 8px;
+        }
+
+        @keyframes loading {
+            0% {
+                background-position: 200% 0;
+            }
+            100% {
+                background-position: -200% 0;
+            }
+        }
+
+        .skeleton-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+        }
+
+        .skeleton-value {
+            height: 50px;
+            width: 80%;
+            margin-bottom: 15px;
+        }
+
+        .skeleton-label {
+            height: 20px;
+            width: 60%;
+            margin-bottom: 10px;
+        }
+
+        .skeleton-sublabel {
+            height: 15px;
+            width: 50%;
+        }
+
+        .details-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .details-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .detail-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .detail-card h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .detail-list {
+            list-style: none;
+        }
+
+        .detail-list li {
+            padding: 10px;
+            border-bottom: 1px solid #dee2e6;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .detail-list li:last-child {
+            border-bottom: none;
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-box h3 {
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .info-box p {
+            color: #666;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .error-card {
+            background: #f8d7da !important;
+            border-left: 4px solid #dc3545 !important;
+        }
+
+        .error-message {
+            color: #721c24;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Multi-API Dashboard</h1>
+        
+        <div class="info-box">
+            <h3>📌 How it Works:</h3>
+            <p>This dashboard loads data from 3 different API endpoints simultaneously using Fetch + Promise.all. Watch the skeleton loaders transform into actual data!</p>
+        </div>
+
+        <div class="warning-box" id="warningBox">
+            <strong>⚠️ Warning</strong>
+            <p>Some data could not be loaded. Displaying available information.</p>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- Users Card -->
+            <div class="stat-card" id="usersCard">
+                <div class="skeleton skeleton-icon"></div>
+                <div class="skeleton skeleton-value"></div>
+                <div class="skeleton skeleton-label"></div>
+                <div class="skeleton skeleton-sublabel"></div>
+            </div>
+
+            <!-- Orders Card -->
+            <div class="stat-card" id="ordersCard">
+                <div class="skeleton skeleton-icon"></div>
+                <div class="skeleton skeleton-value"></div>
+                <div class="skeleton skeleton-label"></div>
+                <div class="skeleton skeleton-sublabel"></div>
+            </div>
+
+            <!-- Products Card -->
+            <div class="stat-card" id="productsCard">
+                <div class="skeleton skeleton-icon"></div>
+                <div class="skeleton skeleton-value"></div>
+                <div class="skeleton skeleton-label"></div>
+                <div class="skeleton skeleton-sublabel"></div>
+            </div>
+        </div>
+
+        <div class="details-section" id="detailsSection" style="display: none;">
+            <h2>📋 Detailed Information</h2>
+            <div class="details-grid" id="detailsGrid">
+                <!-- Details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Q4: Multi-API Dashboard (Fetch + Promise.all)
+        // API Base URL - Update this to your JSON Server port
+        const BASE_URL = 'http://localhost:3004';
+
+        const ENDPOINTS = {
+            users: `${BASE_URL}/users`,
+            orders: `${BASE_URL}/orders`,
+            products: `${BASE_URL}/products`
+        };
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            loadDashboardData();
+        });
+
+        /**
+         * Load data from all APIs using Promise.all
+         */
+        async function loadDashboardData() {
+            console.log('=== Loading Dashboard Data ===');
+            console.time('Dashboard Load Time');
+
+            try {
+                // Create fetch promises for all endpoints
+                const usersFetch = fetch(ENDPOINTS.users);
+                const ordersFetch = fetch(ENDPOINTS.orders);
+                const productsFetch = fetch(ENDPOINTS.products);
+
+                // Use Promise.all to load all simultaneously
+                const responses = await Promise.all([
+                    usersFetch,
+                    ordersFetch,
+                    productsFetch
+                ]);
+
+                console.log('All responses received');
+
+                // Check if any request failed
+                const failedRequests = [];
+                
+                responses.forEach((response, index) => {
+                    const endpoint = ['users', 'orders', 'products'][index];
+                    if (!response.ok) {
+                        failedRequests.push(endpoint);
+                        console.error(`Failed to load ${endpoint}: ${response.status}`);
+                    }
+                });
+
+                // Show warning if any API failed
+                if (failedRequests.length > 0) {
+                    showWarning();
+                }
+
+                // Parse all responses
+                const [usersData, ordersData, productsData] = await Promise.all([
+                    responses[0].ok ? responses[0].json() : [],
+                    responses[1].ok ? responses[1].json() : [],
+                    responses[2].ok ? responses[2].json() : []
+                ]);
+
+                console.log('Data parsed successfully');
+
+                // Update dashboard with data
+                updateDashboard(usersData, ordersData, productsData);
+
+                console.timeEnd('Dashboard Load Time');
+                console.log('Dashboard loaded successfully!');
+
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+                showWarning();
+                
+                // Show error cards
+                showErrorCard('usersCard', 'Users');
+                showErrorCard('ordersCard', 'Orders');
+                showErrorCard('productsCard', 'Products');
+            }
+        }
+
+        /**
+         * Update dashboard with loaded data
+         * @param {Array} users - Users data
+         * @param {Array} orders - Orders data
+         * @param {Array} products - Products data
+         */
+        function updateDashboard(users, orders, products) {
+            // Update Users Card
+            updateStatCard('usersCard', {
+                icon: '👥',
+                value: users.length,
+                label: 'Total Users',
+                sublabel: `${users.filter(u => u.role === 'Admin').length} Admins`
+            });
+
+            // Update Orders Card
+            const totalRevenue = orders.reduce((sum, order) => sum + order.amount, 0);
+            updateStatCard('ordersCard', {
+                icon: '📦',
+                value: orders.length,
+                label: 'Total Orders',
+                sublabel: `Revenue: ₹${totalRevenue.toLocaleString('en-IN')}`
+            });
+
+            // Update Products Card
+            const totalStock = products.reduce((sum, product) => sum + product.stock, 0);
+            updateStatCard('productsCard', {
+                icon: '🛍️',
+                value: products.length,
+                label: 'Total Products',
+                sublabel: `Stock: ${totalStock} units`
+            });
+
+            // Show detailed information
+            showDetails(users, orders, products);
+        }
+
+        /**
+         * Update individual stat card
+         * @param {string} cardId - Card element ID
+         * @param {Object} data - Card data
+         */
+        function updateStatCard(cardId, data) {
+            const card = document.getElementById(cardId);
+            card.innerHTML = `
+                <div class="stat-icon">${data.icon}</div>
+                <div class="stat-value">${data.value}</div>
+                <div class="stat-label">${data.label}</div>
+                <div class="stat-sublabel">${data.sublabel}</div>
+            `;
+        }
+
+        /**
+         * Show error card
+         * @param {string} cardId - Card element ID
+         * @param {string} label - Error label
+         */
+        function showErrorCard(cardId, label) {
+            const card = document.getElementById(cardId);
+            card.classList.add('error-card');
+            card.innerHTML = `
+                <div class="stat-icon">❌</div>
+                <div class="stat-value">--</div>
+                <div class="stat-label">${label}</div>
+                <div class="error-message">Failed to load</div>
+            `;
+        }
+
+        /**
+         * Show detailed information
+         * @param {Array} users - Users data
+         * @param {Array} orders - Orders data
+         * @param {Array} products - Products data
+         */
+        function showDetails(users, orders, products) {
+            const detailsGrid = document.getElementById('detailsGrid');
+            
+            // Recent Users
+            const recentUsers = users.slice(0, 5);
+            const usersHTML = `
+                <div class="detail-card">
+                    <h3>👥 Recent Users</h3>
+                    <ul class="detail-list">
+                        ${recentUsers.map(user => `
+                            <li><strong>${user.name}</strong> - ${user.role}</li>
+                        `).join('')}
+                    </ul>
+                </div>
+            `;
+
+            // Recent Orders
+            const recentOrders = orders.slice(0, 5);
+            const ordersHTML = `
+                <div class="detail-card">
+                    <h3>📦 Recent Orders</h3>
+                    <ul class="detail-list">
+                        ${recentOrders.map(order => `
+                            <li><strong>${order.product}</strong> - ₹${order.amount.toLocaleString('en-IN')} (${order.status})</li>
+                        `).join('')}
+                    </ul>
+                </div>
+            `;
+
+            // Top Products
+            const topProducts = products.slice(0, 5);
+            const productsHTML = `
+                <div class="detail-card">
+                    <h3>🛍️ Top Products</h3>
+                    <ul class="detail-list">
+                        ${topProducts.map(product => `
+                            <li><strong>${product.name}</strong> - ₹${product.price.toLocaleString('en-IN')} (Stock: ${product.stock})</li>
+                        `).join('')}
+                    </ul>
+                </div>
+            `;
+
+            detailsGrid.innerHTML = usersHTML + ordersHTML + productsHTML;
+            document.getElementById('detailsSection').style.display = 'block';
+        }
+
+        /**
+         * Show warning message
+         */
+        function showWarning() {
+            document.getElementById('warningBox').classList.add('show');
+        }
+
+        // Log initialization
+        console.log('=== Multi-API Dashboard Initialized ===');
+        console.log('Endpoints:', ENDPOINTS);
+        console.log('Loading data from 3 APIs simultaneously...');
+    </script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Apple iPhone 15 Pro",
+      "price": 129900,
+      "image": "https://via.placeholder.com/100/667eea/ffffff?text=iPhone+15",
+      "category": "Electronics"
+    },
+    {
+      "id": 2,
+      "name": "Samsung Galaxy S24 Ultra",
+      "price": 124999,
+      "image": "https://via.placeholder.com/100/764ba2/ffffff?text=Galaxy+S24",
+      "category": "Electronics"
+    },
+    {
+      "id": 3,
+      "name": "Sony WH-1000XM5 Headphones",
+      "price": 29990,
+      "image": "https://via.placeholder.com/100/f093fb/ffffff?text=Sony+WH",
+      "category": "Audio"
+    },
+    {
+      "id": 4,
+      "name": "Dell XPS 15 Laptop",
+      "price": 159999,
+      "image": "https://via.placeholder.com/100/e52d27/ffffff?text=Dell+XPS",
+      "category": "Computers"
+    },
+    {
+      "id": 5,
+      "name": "Apple MacBook Pro M3",
+      "price": 199900,
+      "image": "https://via.placeholder.com/100/2a5298/ffffff?text=MacBook",
+      "category": "Computers"
+    },
+    {
+      "id": 6,
+      "name": "Logitech MX Master 3S",
+      "price": 8995,
+      "image": "https://via.placeholder.com/100/28a745/ffffff?text=Logitech",
+      "category": "Accessories"
+    },
+    {
+      "id": 7,
+      "name": "iPad Pro 12.9 inch",
+      "price": 109900,
+      "image": "https://via.placeholder.com/100/ffc107/ffffff?text=iPad+Pro",
+      "category": "Tablets"
+    },
+    {
+      "id": 8,
+      "name": "Samsung 55 inch QLED TV",
+      "price": 89990,
+      "image": "https://via.placeholder.com/100/dc3545/ffffff?text=Samsung+TV",
+      "category": "TV"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Rajesh Kumar",
+      "email": "rajesh@example.com",
+      "role": "Admin"
+    },
+    {
+      "id": 2,
+      "name": "Priya Sharma",
+      "email": "priya@example.com",
+      "role": "User"
+    },
+    {
+      "id": 3,
+      "name": "Amit Patel",
+      "email": "amit@example.com",
+      "role": "Manager"
+    },
+    {
+      "id": 4,
+      "name": "Sneha Reddy",
+      "email": "sneha@example.com",
+      "role": "User"
+    },
+    {
+      "id": 5,
+      "name": "Vikram Singh",
+      "email": "vikram@example.com",
+      "role": "Developer"
+    }
+  ],
+  "orders": [
+    {
+      "id": 1,
+      "userId": 1,
+      "product": "Laptop",
+      "amount": 75000,
+      "status": "delivered"
+    },
+    {
+      "id": 2,
+      "userId": 2,
+      "product": "Smartphone",
+      "amount": 45000,
+      "status": "pending"
+    },
+    {
+      "id": 3,
+      "userId": 3,
+      "product": "Headphones",
+      "amount": 5000,
+      "status": "delivered"
+    },
+    {
+      "id": 4,
+      "userId": 1,
+      "product": "Mouse",
+      "amount": 1500,
+      "status": "shipped"
+    },
+    {
+      "id": 5,
+      "userId": 4,
+      "product": "Keyboard",
+      "amount": 3000,
+      "status": "delivered"
+    },
+    {
+      "id": 6,
+      "userId": 5,
+      "product": "Monitor",
+      "amount": 25000,
+      "status": "pending"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "Dell XPS 15",
+      "category": "Laptops",
+      "price": 159999,
+      "stock": 15
+    },
+    {
+      "id": 2,
+      "name": "iPhone 15 Pro",
+      "category": "Smartphones",
+      "price": 129900,
+      "stock": 25
+    },
+    {
+      "id": 3,
+      "name": "Sony WH-1000XM5",
+      "category": "Audio",
+      "price": 29990,
+      "stock": 40
+    },
+    {
+      "id": 4,
+      "name": "Logitech MX Master 3S",
+      "category": "Accessories",
+      "price": 8995,
+      "stock": 60
+    },
+    {
+      "id": 5,
+      "name": "Samsung QLED TV",
+      "category": "Electronics",
+      "price": 89990,
+      "stock": 10
+    }
+  ]
+}

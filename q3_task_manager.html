@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q3: Task Manager With Filters</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .task-manager {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .filter-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-section label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .filter-dropdown {
+            padding: 10px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            background: white;
+            transition: border-color 0.3s;
+        }
+
+        .filter-dropdown:focus {
+            outline: none;
+            border-color: #f5576c;
+        }
+
+        .stats {
+            display: flex;
+            gap: 15px;
+        }
+
+        .stat-badge {
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .stat-total {
+            background: #e7f3ff;
+            color: #1e3c72;
+        }
+
+        .stat-completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .stat-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .task-list {
+            list-style: none;
+        }
+
+        .task-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 4px solid transparent;
+        }
+
+        .task-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .task-item.priority-high {
+            border-left-color: #dc3545;
+        }
+
+        .task-item.priority-medium {
+            border-left-color: #ffc107;
+        }
+
+        .task-item.priority-low {
+            border-left-color: #28a745;
+        }
+
+        .task-item.completed {
+            opacity: 0.7;
+            background: #e9ecef;
+        }
+
+        .task-checkbox {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            accent-color: #f5576c;
+        }
+
+        .task-content {
+            flex: 1;
+        }
+
+        .task-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .task-item.completed .task-title {
+            text-decoration: line-through;
+            color: #999;
+        }
+
+        .task-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 13px;
+        }
+
+        .priority-badge {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.75rem;
+        }
+
+        .priority-high {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .priority-medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .priority-low {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .task-date {
+            color: #666;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #f5576c;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .no-tasks {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .no-tasks-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #f5576c;
+        }
+
+        .info-box h3 {
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .info-box p {
+            color: #666;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .stats {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✅ Task Manager With Filters</h1>
+        
+        <div class="task-manager">
+            <div class="info-box">
+                <h3>📌 How to Use:</h3>
+                <p>Use the dropdown to filter tasks by priority or completion status. Check the checkbox to mark tasks as completed.</p>
+            </div>
+
+            <div class="controls">
+                <div class="filter-section">
+                    <label for="priorityFilter">Filter by:</label>
+                    <select id="priorityFilter" class="filter-dropdown">
+                        <option value="all">All Tasks</option>
+                        <option value="low">Low Priority</option>
+                        <option value="medium">Medium Priority</option>
+                        <option value="high">High Priority</option>
+                        <option value="completed">Completed</option>
+                        <option value="pending">Pending</option>
+                    </select>
+                </div>
+
+                <div class="stats">
+                    <span class="stat-badge stat-total">Total: <strong id="totalTasks">0</strong></span>
+                    <span class="stat-badge stat-completed">Done: <strong id="completedTasks">0</strong></span>
+                    <span class="stat-badge stat-pending">Pending: <strong id="pendingTasks">0</strong></span>
+                </div>
+            </div>
+
+            <div id="loadingContainer" class="loading">
+                <div class="spinner"></div>
+                <div>Loading tasks...</div>
+            </div>
+
+            <ul class="task-list" id="taskList" style="display: none;">
+                <!-- Tasks will be populated here -->
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Q3: Task Manager With Filters (jQuery AJAX + Query Params)
+        // API Base URL - Update this to your JSON Server port
+        const API_URL = 'http://localhost:3003/tasks';
+
+        let allTasks = [];
+
+        // Initialize on page load
+        $(document).ready(function() {
+            loadTasks();
+
+            // Filter dropdown change event
+            $('#priorityFilter').on('change', function() {
+                const filter = $(this).val();
+                loadTasksWithFilter(filter);
+            });
+        });
+
+        /**
+         * Load all tasks
+         */
+        function loadTasks() {
+            showLoading();
+            
+            $.ajax({
+                url: API_URL,
+                method: 'GET',
+                success: function(tasks) {
+                    allTasks = tasks;
+                    hideLoading();
+                    displayTasks(tasks);
+                    updateStats(tasks);
+                    console.log('Tasks loaded:', tasks);
+                },
+                error: function(xhr, status, error) {
+                    hideLoading();
+                    showNoTasks('Failed to load tasks. Make sure JSON Server is running on port 3003.');
+                    console.error('Error:', error);
+                }
+            });
+        }
+
+        /**
+         * Load tasks with filter using query parameters
+         * @param {string} filter - Filter value
+         */
+        function loadTasksWithFilter(filter) {
+            showLoading();
+            
+            let queryParams = {};
+            
+            // Build query parameters based on filter
+            if (filter === 'low' || filter === 'medium' || filter === 'high') {
+                queryParams.priority = filter;
+            } else if (filter === 'completed') {
+                queryParams.completed = true;
+            } else if (filter === 'pending') {
+                queryParams.completed = false;
+            }
+            // 'all' means no query params
+
+            console.log('Applying filter:', filter, 'Query params:', queryParams);
+
+            $.ajax({
+                url: API_URL,
+                method: 'GET',
+                data: queryParams,
+                success: function(tasks) {
+                    hideLoading();
+                    displayTasks(tasks);
+                    updateStats(allTasks); // Keep overall stats
+                    console.log(`Filtered tasks (${filter}):`, tasks.length, 'results');
+                },
+                error: function(xhr, status, error) {
+                    hideLoading();
+                    showNoTasks('Failed to filter tasks. Please try again.');
+                    console.error('Filter error:', error);
+                }
+            });
+        }
+
+        /**
+         * Display tasks in list
+         * @param {Array} tasks - Array of task objects
+         */
+        function displayTasks(tasks) {
+            const $taskList = $('#taskList');
+            $taskList.empty();
+
+            if (tasks.length === 0) {
+                showNoTasks('No tasks found for this filter.');
+                return;
+            }
+
+            tasks.forEach(function(task) {
+                const taskItem = createTaskItem(task);
+                $taskList.append(taskItem);
+            });
+
+            $taskList.show();
+        }
+
+        /**
+         * Create task list item
+         * @param {Object} task - Task object
+         * @returns {jQuery} Task item element
+         */
+        function createTaskItem(task) {
+            const completedClass = task.completed ? 'completed' : '';
+            const priorityClass = `priority-${task.priority}`;
+            
+            const $taskItem = $(`
+                <li class="task-item ${completedClass} ${priorityClass}">
+                    <input 
+                        type="checkbox" 
+                        class="task-checkbox" 
+                        ${task.completed ? 'checked' : ''}
+                        data-task-id="${task.id}"
+                    >
+                    <div class="task-content">
+                        <div class="task-title">${task.title}</div>
+                        <div class="task-meta">
+                            <span class="priority-badge priority-${task.priority}">
+                                ${task.priority.toUpperCase()}
+                            </span>
+                            <span class="task-date">📅 ${task.dueDate}</span>
+                        </div>
+                    </div>
+                </li>
+            `);
+
+            // Attach checkbox change event
+            $taskItem.find('.task-checkbox').on('change', function() {
+                toggleTaskCompletion(task.id, this.checked);
+            });
+
+            return $taskItem;
+        }
+
+        /**
+         * Toggle task completion status
+         * @param {number} taskId - Task ID
+         * @param {boolean} completed - New completion status
+         */
+        function toggleTaskCompletion(taskId, completed) {
+            console.log(`Toggling task ${taskId} to ${completed ? 'completed' : 'pending'}`);
+
+            $.ajax({
+                url: `${API_URL}/${taskId}`,
+                method: 'PATCH',
+                contentType: 'application/json',
+                data: JSON.stringify({ completed: completed }),
+                success: function(response) {
+                    console.log('✓ Task updated successfully:', response);
+                    
+                    // Update local task data
+                    const task = allTasks.find(t => t.id === taskId);
+                    if (task) {
+                        task.completed = completed;
+                    }
+                    
+                    // Refresh the display with current filter
+                    const currentFilter = $('#priorityFilter').val();
+                    if (currentFilter === 'all') {
+                        displayTasks(allTasks);
+                    } else {
+                        loadTasksWithFilter(currentFilter);
+                    }
+                    
+                    updateStats(allTasks);
+                },
+                error: function(xhr, status, error) {
+                    console.error('Failed to update task:', error);
+                    alert('Failed to update task. Please try again.');
+                    
+                    // Revert checkbox
+                    $(`input[data-task-id="${taskId}"]`).prop('checked', !completed);
+                }
+            });
+        }
+
+        /**
+         * Update statistics
+         * @param {Array} tasks - Array of all tasks
+         */
+        function updateStats(tasks) {
+            const total = tasks.length;
+            const completed = tasks.filter(t => t.completed).length;
+            const pending = total - completed;
+
+            $('#totalTasks').text(total);
+            $('#completedTasks').text(completed);
+            $('#pendingTasks').text(pending);
+        }
+
+        /**
+         * Show "No tasks" message
+         * @param {string} message - Message to display
+         */
+        function showNoTasks(message) {
+            $('#taskList').html(`
+                <div class="no-tasks">
+                    <div class="no-tasks-icon">📋</div>
+                    <div>${message}</div>
+                </div>
+            `).show();
+        }
+
+        /**
+         * Show loading indicator
+         */
+        function showLoading() {
+            $('#loadingContainer').show();
+            $('#taskList').hide();
+        }
+
+        /**
+         * Hide loading indicator
+         */
+        function hideLoading() {
+            $('#loadingContainer').hide();
+        }
+
+        // Log initialization
+        console.log('=== Task Manager Initialized ===');
+        console.log('API URL:', API_URL);
+    </script>
+</body>
+</html>
