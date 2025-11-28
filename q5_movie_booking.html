@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q5: Movie Ticket Booking</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e52d27 0%, #b31217 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #b31217;
+            margin-bottom: 10px;
+            text-align: center;
+            font-size: 2rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #e52d27;
+        }
+
+        input.valid {
+            border-color: #28a745;
+            background-color: #f0fff4;
+        }
+
+        input.invalid {
+            border-color: #dc3545;
+            background-color: #fff5f5;
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #e52d27 0%, #b31217 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .ticket-display {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 30px;
+            display: none;
+            border: 3px dashed #b31217;
+        }
+
+        .ticket-display.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .ticket-display h2 {
+            color: #b31217;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.5rem;
+        }
+
+        .ticket-info {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .ticket-info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .ticket-info-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .ticket-label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .ticket-value {
+            color: #333;
+        }
+
+        .ticket-footer {
+            text-align: center;
+            margin-top: 15px;
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        .emoji {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎬 Movie Ticket Booking</h1>
+        <p class="subtitle">Book your seats for the latest blockbuster!</p>
+        
+        <form id="bookingForm">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" placeholder="Enter your full name">
+                <div class="error-message" id="nameError">Name should contain only alphabets</div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="text" id="email" placeholder="example@domain.com">
+                <div class="error-message" id="emailError">Please enter a valid email address</div>
+            </div>
+
+            <div class="form-group">
+                <label for="seats">Number of Seats</label>
+                <input type="text" id="seats" placeholder="Enter number of seats (1-10)">
+                <div class="error-message" id="seatsError">Please enter a number between 1 and 10</div>
+            </div>
+
+            <button type="submit">Book Tickets</button>
+        </form>
+
+        <div class="ticket-display" id="ticketDisplay">
+            <div class="emoji">🎟️</div>
+            <h2>Booking Confirmed!</h2>
+            <div class="ticket-info" id="ticketInfo">
+                <!-- Ticket details will be displayed here -->
+            </div>
+            <div class="ticket-footer">
+                Thank you for booking with us! Show this ticket at the counter.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Q5: Movie Ticket Booking (Objects + RegExp)
+
+        // Regular expressions for validation
+        const nameRegex = /^[A-Za-z\s]+$/; // Alphabets only
+        const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/; // Valid email format
+        const seatsRegex = /^([1-9]|10)$/; // Numbers 1 to 10 only
+
+        // Get form elements
+        const form = document.getElementById('bookingForm');
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const seatsInput = document.getElementById('seats');
+
+        const nameError = document.getElementById('nameError');
+        const emailError = document.getElementById('emailError');
+        const seatsError = document.getElementById('seatsError');
+
+        const ticketDisplay = document.getElementById('ticketDisplay');
+        const ticketInfo = document.getElementById('ticketInfo');
+
+        /**
+         * Validate field based on regex pattern
+         * @param {HTMLInputElement} input - Input element to validate
+         * @param {RegExp} regex - Regular expression pattern
+         * @param {HTMLElement} errorElement - Error message element
+         * @returns {boolean} - Validation result
+         */
+        function validateField(input, regex, errorElement) {
+            const value = input.value.trim();
+            
+            if (value === '') {
+                input.classList.remove('valid');
+                input.classList.add('invalid');
+                errorElement.classList.add('show');
+                return false;
+            }
+            
+            if (regex.test(value)) {
+                input.classList.remove('invalid');
+                input.classList.add('valid');
+                errorElement.classList.remove('show');
+                return true;
+            } else {
+                input.classList.remove('valid');
+                input.classList.add('invalid');
+                errorElement.classList.add('show');
+                return false;
+            }
+        }
+
+        // Add real-time validation on input
+        nameInput.addEventListener('input', () => {
+            validateField(nameInput, nameRegex, nameError);
+        });
+
+        emailInput.addEventListener('input', () => {
+            validateField(emailInput, emailRegex, emailError);
+        });
+
+        seatsInput.addEventListener('input', () => {
+            validateField(seatsInput, seatsRegex, seatsError);
+        });
+
+        /**
+         * Display ticket details
+         * @param {Object} booking - Booking information object
+         */
+        function displayTicket(booking) {
+            const bookingDate = new Date().toLocaleDateString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            const bookingTime = new Date().toLocaleTimeString('en-US', {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+            // Calculate ticket price (assuming ₹200 per seat)
+            const pricePerSeat = 200;
+            const totalPrice = booking.seats * pricePerSeat;
+
+            ticketInfo.innerHTML = `
+                <div class="ticket-info-row">
+                    <span class="ticket-label">Booking ID:</span>
+                    <span class="ticket-value">#${Math.floor(Math.random() * 10000)}</span>
+                </div>
+                <div class="ticket-info-row">
+                    <span class="ticket-label">Name:</span>
+                    <span class="ticket-value">${booking.name}</span>
+                </div>
+                <div class="ticket-info-row">
+                    <span class="ticket-label">Email:</span>
+                    <span class="ticket-value">${booking.email}</span>
+                </div>
+                <div class="ticket-info-row">
+                    <span class="ticket-label">Number of Seats:</span>
+                    <span class="ticket-value">${booking.seats}</span>
+                </div>
+                <div class="ticket-info-row">
+                    <span class="ticket-label">Total Amount:</span>
+                    <span class="ticket-value">₹${totalPrice}</span>
+                </div>
+                <div class="ticket-info-row">
+                    <span class="ticket-label">Booking Date:</span>
+                    <span class="ticket-value">${bookingDate}</span>
+                </div>
+                <div class="ticket-info-row">
+                    <span class="ticket-label">Booking Time:</span>
+                    <span class="ticket-value">${bookingTime}</span>
+                </div>
+            `;
+
+            ticketDisplay.classList.add('show');
+            ticketDisplay.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Form submission handler
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Validate all fields
+            const isNameValid = validateField(nameInput, nameRegex, nameError);
+            const isEmailValid = validateField(emailInput, emailRegex, emailError);
+            const isSeatsValid = validateField(seatsInput, seatsRegex, seatsError);
+
+            // Check if all validations pass
+            if (isNameValid && isEmailValid && isSeatsValid) {
+                // Create booking information object
+                const booking = {
+                    name: nameInput.value.trim(),
+                    email: emailInput.value.trim(),
+                    seats: parseInt(seatsInput.value.trim())
+                };
+
+                // Log booking info to console
+                console.log('=== Movie Ticket Booking ===');
+                console.log('Booking Information:', booking);
+                console.log('Total Amount: ₹' + (booking.seats * 200));
+
+                // Display ticket details
+                displayTicket(booking);
+
+                // Reset form after displaying ticket
+                setTimeout(() => {
+                    form.reset();
+                    [nameInput, emailInput, seatsInput].forEach(input => {
+                        input.classList.remove('valid', 'invalid');
+                    });
+                }, 500);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 4 - Index</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            color: white;
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-right: 15px;
+        }
+
+        .card-title {
+            flex: 1;
+        }
+
+        .card h2 {
+            color: #333;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .card-type {
+            color: #666;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .card-description {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .features {
+            margin-bottom: 20px;
+        }
+
+        .features h4 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .features ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .features li {
+            color: #666;
+            padding: 5px 0;
+            font-size: 0.85rem;
+        }
+
+        .features li::before {
+            content: "✓ ";
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: transform 0.2s;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .docs-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        .docs-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .docs-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            background: #28a745;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Assignment 4 Solutions</h1>
+        <p class="subtitle">JavaScript Classes, Objects, Forms & Regular Expressions</p>
+
+        <div class="docs-section">
+            <h2>📖 Documentation</h2>
+            <div class="docs-links">
+                <a href="ASSIGNMENT4_README.md" class="btn" target="_blank">📄 Complete Documentation</a>
+                <a href="QUICK_TEST_GUIDE.md" class="btn btn-secondary" target="_blank">⚡ Quick Test Guide</a>
+                <a href="SOLUTION_SUMMARY.md" class="btn btn-secondary" target="_blank">📋 Solution Summary</a>
+            </div>
+        </div>
+
+        <div class="grid">
+            <!-- Q1 -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🛍️</div>
+                    <div class="card-title">
+                        <h2>Q1: Product Manager <span class="badge">JS</span></h2>
+                        <div class="card-type">Classes + Objects</div>
+                    </div>
+                </div>
+                <p class="card-description">
+                    E-Commerce admin panel with Product class, discount methods, and price filtering.
+                </p>
+                <div class="features">
+                    <h4>Features:</h4>
+                    <ul>
+                        <li>Product class with properties</li>
+                        <li>Apply discount method</li>
+                        <li>Filter products > ₹1000</li>
+                        <li>Display formatted details</li>
+                    </ul>
+                </div>
+                <a href="q1_product_manager.js" class="btn" target="_blank">View Code</a>
+            </div>
+
+            <!-- Q2 -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">📝</div>
+                    <div class="card-title">
+                        <h2>Q2: Student Validator <span class="badge">HTML</span></h2>
+                        <div class="card-type">Forms + RegExp</div>
+                    </div>
+                </div>
+                <p class="card-description">
+                    Student registration form with real-time RegExp validation and visual feedback.
+                </p>
+                <div class="features">
+                    <h4>Validates:</h4>
+                    <ul>
+                        <li>Name (alphabets only)</li>
+                        <li>Email (valid format)</li>
+                        <li>Phone (10 digits)</li>
+                        <li>Password (strong rules)</li>
+                    </ul>
+                </div>
+                <a href="q2_student_validator.html" class="btn" target="_blank">Open Form</a>
+            </div>
+
+            <!-- Q3 -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">📚</div>
+                    <div class="card-title">
+                        <h2>Q3: Library System <span class="badge">JS</span></h2>
+                        <div class="card-type">Classes + Objects</div>
+                    </div>
+                </div>
+                <p class="card-description">
+                    Complete library management with Book class, issue/return methods, and ISBN search.
+                </p>
+                <div class="features">
+                    <h4>Features:</h4>
+                    <ul>
+                        <li>Book class with status</li>
+                        <li>Issue/Return methods</li>
+                        <li>Search by ISBN</li>
+                        <li>Display available books</li>
+                    </ul>
+                </div>
+                <a href="q3_library_system.js" class="btn" target="_blank">View Code</a>
+            </div>
+
+            <!-- Q4 -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🏗️</div>
+                    <div class="card-title">
+                        <h2>Q4: Form Builder <span class="badge">HTML</span></h2>
+                        <div class="card-type">Forms + Classes</div>
+                    </div>
+                </div>
+                <p class="card-description">
+                    Dynamic form generator using FormBuilder class with multiple field types.
+                </p>
+                <div class="features">
+                    <h4>Supports:</h4>
+                    <ul>
+                        <li>Text, email, password fields</li>
+                        <li>Number, date inputs</li>
+                        <li>Select dropdowns</li>
+                        <li>getFormData() method</li>
+                    </ul>
+                </div>
+                <a href="q4_form_builder.html" class="btn" target="_blank">Open Builder</a>
+            </div>
+
+            <!-- Q5 -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🎬</div>
+                    <div class="card-title">
+                        <h2>Q5: Movie Booking <span class="badge">HTML</span></h2>
+                        <div class="card-type">Objects + RegExp</div>
+                    </div>
+                </div>
+                <p class="card-description">
+                    Movie ticket booking system with validation and ticket generation.
+                </p>
+                <div class="features">
+                    <h4>Features:</h4>
+                    <ul>
+                        <li>Name & email validation</li>
+                        <li>Seats limit (1-10)</li>
+                        <li>Creates booking object</li>
+                        <li>Displays ticket details</li>
+                    </ul>
+                </div>
+                <a href="q5_movie_booking.html" class="btn" target="_blank">Book Tickets</a>
+            </div>
+
+            <!-- Q6 -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">💼</div>
+                    <div class="card-title">
+                        <h2>Q6: Employee System <span class="badge">JS</span></h2>
+                        <div class="card-type">Classes + Methods</div>
+                    </div>
+                </div>
+                <p class="card-description">
+                    Employee management with salary calculations using reduce() method.
+                </p>
+                <div class="features">
+                    <h4>Features:</h4>
+                    <ul>
+                        <li>Employee class</li>
+                        <li>Annual salary calculation</li>
+                        <li>Apply bonus method</li>
+                        <li>Total payout using reduce()</li>
+                    </ul>
+                </div>
+                <a href="q6_employee_system.js" class="btn" target="_blank">View Code</a>
+            </div>
+
+            <!-- Q7 -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🔐</div>
+                    <div class="card-title">
+                        <h2>Q7: Login Validator <span class="badge">HTML</span></h2>
+                        <div class="card-type">RegExp</div>
+                    </div>
+                </div>
+                <p class="card-description">
+                    Secure login form with comprehensive password validation requirements.
+                </p>
+                <div class="features">
+                    <h4>Validates:</h4>
+                    <ul>
+                        <li>Username (5+ characters)</li>
+                        <li>Password (8+ chars)</li>
+                        <li>Upper, lower, number, special</li>
+                        <li>Real-time requirements</li>
+                    </ul>
+                </div>
+                <a href="q7_login_validator.html" class="btn" target="_blank">Open Login</a>
+            </div>
+
+            <!-- Q8 -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">👤</div>
+                    <div class="card-title">
+                        <h2>Q8: Object Updater <span class="badge">HTML</span></h2>
+                        <div class="card-type">Objects + Forms</div>
+                    </div>
+                </div>
+                <p class="card-description">
+                    Dynamic user object editor with real-time updates and JSON view.
+                </p>
+                <div class="features">
+                    <h4>Features:</h4>
+                    <ul>
+                        <li>Edit user object fields</li>
+                        <li>Real-time updates</li>
+                        <li>Display in DOM</li>
+                        <li>JSON view</li>
+                    </ul>
+                </div>
+                <a href="q8_object_updater.html" class="btn" target="_blank">Open Editor</a>
+            </div>
+
+            <!-- Q9 -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🛒</div>
+                    <div class="card-title">
+                        <h2>Q9: Shopping Cart <span class="badge">HTML</span></h2>
+                        <div class="card-type">Classes + RegExp</div>
+                    </div>
+                </div>
+                <p class="card-description">
+                    Complete shopping cart with Cart class and coupon validation system.
+                </p>
+                <div class="features">
+                    <h4>Features:</h4>
+                    <ul>
+                        <li>Add/remove items</li>
+                        <li>Calculate total</li>
+                        <li>Coupon validation (SAVE20)</li>
+                        <li>Apply percentage discount</li>
+                    </ul>
+                </div>
+                <a href="q9_shopping_cart.html" class="btn" target="_blank">Open Cart</a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>✅ All 9 Assignments Complete | 🎓 BridgeLabz Web Development</p>
+            <p style="margin-top: 10px;">Created: November 28, 2025</p>
+        </div>
+    </div>
+</body>
+</html>
